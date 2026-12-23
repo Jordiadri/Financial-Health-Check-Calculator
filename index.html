@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Tool | Financial Health Check Calculator by Jordi Adrianto</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#09090b',
+            emeraldCard: '#18181b',
+            emeraldAccent: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08), transparent 32%),
+        radial-gradient(circle at 88% 92%, rgba(16, 185, 129, 0.05), transparent 38%);
+      min-height: 100vh;
+    }
+
+    /* Custom sleek range slider */
+    input[type='range'].emerald-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #27272a;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      outline: none;
+    }
+    input[type='range'].emerald-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #10b981;
+      border: 3px solid #ecfdf5;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type='range'].emerald-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type='range'].emerald-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #10b981;
+      border: 3px solid #ecfdf5;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      cursor: pointer;
+    }
+
+    /* Hide number spin buttons */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Smooth fade-in animation for step transitions */
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <!-- Top Branding Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-zinc-800">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Finance Tool
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Financial Health Check Calculator
+        </h1>
+        <p class="text-sm text-zinc-400 mt-1">
+          by <span class="font-semibold text-emerald-400">Jordi Adrianto</span> &middot; Progressive IDR Budgeting &amp; 1–10 Year Wealth Projection
+        </p>
+      </div>
+
+      <!-- Wizard Step Switcher -->
+      <nav aria-label="Wizard steps" class="inline-flex p-1.5 rounded-2xl bg-zinc-900 border border-zinc-800 self-start sm:self-center shadow-lg">
+        <button
+          id="navStep1"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow"
+        >
+          <span class="w-5 h-5 rounded-full bg-zinc-950/20 flex items-center justify-center text-xs font-bold">1</span>
+          Budget Check
+        </button>
+        <button
+          id="navStep2"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white"
+        >
+          <span class="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold">2</span>
+          Wealth Projection
+        </button>
+      </nav>
+    </header>
+
+    <!-- Toast Notification (replaces alert) -->
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-500 text-emerald-950 font-semibold text-sm shadow-2xl border border-emerald-200"
+      role="status"
+      aria-live="polite"
+    >
+      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">Summary copied!</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- STEP 1: INCOME & CURRENT SPENDING PROFILE             -->
+    <!-- ===================================================== -->
+    <main id="step1Section" class="mt-7 fade-in space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Inputs -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Monthly Net Income Card -->
+          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <label for="netIncomeInput" class="text-sm font-semibold text-zinc-100">
+                Monthly Net Income (Take-Home Pay)
+              </label>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-950 text-emerald-400 border border-zinc-800">
+                IDR Only
+              </span>
+            </div>
+
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-base select-none">
+                Rp
+              </span>
+              <input
+                id="netIncomeInput"
+                type="text"
+                inputmode="numeric"
+                value="15.000.000"
+                placeholder="0"
+                class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-xl font-bold outline-none transition"
+              />
+            </div>
+
+            <!-- Compact Badge Underneath -->
+            <div class="mt-2.5 flex items-center justify-between gap-2">
+              <span id="incomeCompactBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+                15 Juta / month
+              </span>
+              <span id="incomeTierBadge" class="text-xs font-medium text-zinc-400">
+                Mid Earner Tier
+              </span>
+            </div>
+
+            <!-- Quick Preset Chips -->
+            <div class="mt-4">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-2">
+                Quick Presets
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-income="5000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
+                  5 Juta
+                </button>
+                <button type="button" data-income="10000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
+                  10 Juta
+                </button>
+                <button type="button" data-income="15000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 border border-emerald-400 text-zinc-950 transition">
+                  15 Juta
+                </button>
+                <button type="button" data-income="25000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
+                  25 Juta
+                </button>
+                <button type="button" data-income="50000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
+                  50 Juta
+                </button>
+                <button type="button" data-income="100000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
+                  100 Juta
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Optional Actual Spending Comparison Toggle Card -->
+          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="text-sm font-bold text-white">Compare with my actual spending</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Toggle on to input your current monthly expenses and get a 0–100 Financial Health Score.
+                </p>
+              </div>
+              <button
+                id="compareToggle"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-zinc-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              >
+                <span
+                  id="compareToggleKnob"
+                  class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-400 shadow transition duration-200 translate-x-0"
+                ></span>
+              </button>
+            </div>
+
+            <!-- Collapsible Actual Spending Inputs -->
+            <div id="actualInputsContainer" class="hidden mt-5 pt-5 border-t border-zinc-800 space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  Actual Monthly Allocation
+                </span>
+                <button
+                  id="prefillRecommendedBtn"
+                  type="button"
+                  class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                >
+                  Auto-fill recommended
+                </button>
+              </div>
+
+              <!-- Group 1: Fixed Commitments -->
+              <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-zinc-800 space-y-3">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-400">
+                    Fixed Commitments (Needs &amp; Protection)
+                  </span>
+                  <span id="subtotalFixed" class="text-[11px] font-bold text-white">Rp 0 (0%)</span>
+                </div>
+                <div id="actualFixedList" class="space-y-3"></div>
+              </div>
+
+              <!-- Group 2: Variable Lifestyle & Living -->
+              <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-zinc-800 space-y-3">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    Variable Lifestyle &amp; Living
+                  </span>
+                  <span id="subtotalVariable" class="text-[11px] font-bold text-white">Rp 0 (0%)</span>
+                </div>
+                <div id="actualVariableList" class="space-y-3"></div>
+              </div>
+
+              <!-- Group 3: Wealth & Future -->
+              <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-emerald-500/30 space-y-3">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                    Wealth &amp; Future (Savings &amp; Retirement)
+                  </span>
+                  <span id="subtotalWealth" class="text-[11px] font-bold text-emerald-400">Rp 0 (0%)</span>
+                </div>
+                <div id="actualWealthList" class="space-y-3"></div>
+              </div>
+
+              <!-- Overall Total Allocated vs Unallocated Cash Surplus / Deficit -->
+              <div class="mt-4 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-zinc-400 font-medium">Total Allocated</span>
+                  <span id="actualTotalAllocated" class="font-bold text-white">Rp 0 (0%)</span>
+                </div>
+                <div class="pt-2 border-t border-zinc-800 flex items-center justify-between gap-2">
+                  <div>
+                    <p id="unallocatedLabel" class="text-xs text-zinc-300 font-medium">Unallocated / Cash Surplus</p>
+                    <p class="text-[11px] text-zinc-500">Remaining from net income</p>
+                  </div>
+                  <div class="text-right">
+                    <p id="actualSavingsValue" class="text-sm sm:text-base font-bold text-emerald-400">Rp 0</p>
+                    <p id="actualSavingsPct" class="text-[11px] font-semibold text-zinc-400">0.0%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Visual Output & Explanation -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Financial Health Score Banner (only shown when Compare is ON) -->
+          <section
+            id="healthScoreCard"
+            class="hidden bg-zinc-900 border border-emerald-500/35 rounded-2xl p-5 sm:p-6 shadow-xl"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 border-2 border-emerald-500 flex flex-col items-center justify-center shrink-0 shadow-inner">
+                  <span id="healthScoreNumber" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 leading-none">--</span>
+                  <span class="text-[10px] font-semibold text-zinc-500 mt-0.5">/ 100</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-base sm:text-lg font-bold text-white">Financial Health Score</h3>
+                    <span id="healthScoreBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      Healthy
+                    </span>
+                  </div>
+                  <p id="healthScoreSummary" class="text-xs sm:text-sm text-zinc-300 mt-1">
+                    Your spending aligns closely with the progressive target for your income tier.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Actionable Recommendations Card (Where to Stop Leaks / What to Do with Surplus) -->
+          <section
+            id="recommendationsCard"
+            class="hidden bg-zinc-900/95 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                Actionable Insights &amp; Next Steps
+              </h3>
+              <span class="text-[11px] font-semibold text-zinc-400">Personalized</span>
+            </div>
+            <div id="leaksContainer" class="space-y-2.5"></div>
+            <div id="surplusContainer" class="space-y-2.5"></div>
+          </section>
+
+          <!-- Recommended Breakdown Card + Chart -->
+          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-white">Recommended Healthy Budget</h2>
+                <p class="text-xs text-zinc-400">
+                  Powered by Engel's Law &amp; tiered housing cap rules
+                </p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-semibold text-emerald-400 self-start sm:self-center">
+                Total: 100%
+              </span>
+            </div>
+
+            <!-- Horizontal Stacked Bar -->
+            <div id="stackedBar" class="w-full h-4 rounded-full overflow-hidden flex bg-zinc-950 border border-zinc-800 mb-5"></div>
+
+            <!-- Chart + Category Breakdown Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <!-- Donut Chart -->
+              <div class="md:col-span-5 flex flex-col items-center">
+                <div class="relative w-52 h-52 sm:w-56 sm:h-56">
+                  <canvas id="budgetDonutChart"></canvas>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-4">
+                    <span class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Savings Target</span>
+                    <span id="donutCenterPct" class="text-2xl font-extrabold text-white">25%</span>
+                    <span id="donutCenterAmt" class="text-[11px] font-medium text-emerald-400 mt-0.5">Rp 3,75 Jt</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Why This Split Explanation -->
+              <div class="md:col-span-7">
+                <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+                  <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Why your % look like this
+                  </div>
+                  <p id="whyExplanation" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Summary Pills -->
+                <div class="grid grid-cols-3 gap-2.5 mt-3">
+                  <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <p class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">Fixed</p>
+                    <p id="summaryNeedsPct" class="text-base font-bold text-white mt-0.5">55%</p>
+                    <p id="summaryNeedsAmt" class="text-[10px] text-zinc-400">Rp 8,25 Jt</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <p class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Variable</p>
+                    <p id="summaryWantsPct" class="text-base font-bold text-white mt-0.5">20%</p>
+                    <p id="summaryWantsAmt" class="text-[10px] text-zinc-400">Rp 3,00 Jt</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/35">
+                    <p class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">Wealth</p>
+                    <p id="summarySavePct" class="text-base font-bold text-emerald-400 mt-0.5">25%</p>
+                    <p id="summarySaveAmt" class="text-[10px] text-zinc-300">Rp 3,75 Jt</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Category Table/Cards -->
+            <div id="categoryBreakdownList" class="mt-6 space-y-2.5"></div>
+
+            <!-- CTA to Step 2 -->
+            <div class="mt-6 pt-5 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-bold text-white">Ready to see what your savings can become?</p>
+                <p id="step1CtaSub" class="text-xs text-zinc-400">
+                  Simulate compounding Rp 3.750.000/month over 1 to 10 years.
+                </p>
+              </div>
+              <button
+                id="goToStep2Btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0"
+              >
+                Project My Wealth (1–10 Yrs)
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- STEP 2: MEDIUM-TERM WEALTH PROJECTION (1–10 YEARS)    -->
+    <!-- ===================================================== -->
+    <main id="step2Section" class="hidden mt-7 fade-in space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Simulator Controls -->
+        <section class="lg:col-span-4 bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+          <div>
+            <h2 class="text-lg font-bold text-white">Compounding Simulator</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Edit your monthly investment anytime, or sync back from Step 1.
+            </p>
+          </div>
+
+          <!-- Monthly Contribution (Editable + Sync Back) -->
+          <div class="p-4 rounded-xl bg-zinc-950 border border-emerald-500/30 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="monthlyContributionInput" class="text-xs font-semibold text-emerald-400">Monthly Investment</label>
+              <span id="contributionSourceBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/30">
+                Recommended
+              </span>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-sm">Rp</span>
+              <input
+                id="monthlyContributionInput"
+                type="text"
+                inputmode="numeric"
+                value="0"
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-xl font-extrabold outline-none transition"
+              />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p id="monthlyContributionCompact" class="text-xs text-zinc-400">0 / month</p>
+              <button
+                id="syncBackBtn"
+                type="button"
+                class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Sync back
+              </button>
+            </div>
+            <div id="projectionSourceToggleWrap" class="hidden pt-2 border-t border-zinc-800 flex gap-2">
+              <button
+                id="useRecommendedSourceBtn"
+                type="button"
+                class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-emerald-500 text-zinc-950 transition"
+              >
+                Use Recommended
+              </button>
+              <button
+                id="useActualSourceBtn"
+                type="button"
+                class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-300 hover:text-white transition"
+              >
+                Use Actual Wealth
+              </button>
+            </div>
+            <div id="negativeSavingsWarning" class="hidden mt-2 text-[11px] text-amber-300 bg-amber-950/50 border border-amber-500/30 rounded-lg p-2">
+              Your actual wealth allocation is Rp 0 or in deficit. Showing Rp 0/mo projection until expenses are reduced.
+            </div>
+          </div>
+
+          <!-- Investment Horizon Slider -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="horizonSlider" class="text-sm font-semibold text-zinc-100">Investment Horizon</label>
+              <span id="horizonLabel" class="px-2.5 py-0.5 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-bold">
+                5 Years
+              </span>
+            </div>
+            <input id="horizonSlider" type="range" min="1" max="10" step="1" value="5" class="emerald-slider" />
+            <div class="flex justify-between text-[11px] text-zinc-500 mt-1.5 font-medium">
+              <span>1 Yr</span>
+              <span>3 Yrs</span>
+              <span>5 Yrs</span>
+              <span>7 Yrs</span>
+              <span>10 Yrs</span>
+            </div>
+          </div>
+
+          <!-- Starting Savings / Emergency Fund -->
+          <div>
+            <label for="startingSavingsInput" class="block text-sm font-semibold text-zinc-100 mb-2">
+              Starting Capital / Existing Savings
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-sm">Rp</span>
+              <input
+                id="startingSavingsInput"
+                type="text"
+                inputmode="numeric"
+                value="0"
+                placeholder="0"
+                class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white font-bold outline-none transition"
+              />
+            </div>
+            <span id="startingSavingsBadge" class="inline-block mt-1.5 text-[11px] font-medium text-zinc-400">
+              Rp 0 starting capital
+            </span>
+          </div>
+
+          <!-- Investment Strategy Presets -->
+          <div>
+            <p class="text-sm font-semibold text-zinc-100 mb-2.5">Investment Strategy (Est. Return p.a.)</p>
+            <div class="space-y-2">
+              <button
+                type="button"
+                data-rate="5.5"
+                data-strategy="conservative"
+                class="strategy-btn w-full text-left p-3 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-emerald-500/60 transition flex items-center justify-between"
+              >
+                <div>
+                  <p class="text-xs font-bold text-white">Conservative</p>
+                  <p class="text-[11px] text-zinc-400">Deposits / Money Market / RDPU</p>
+                </div>
+                <span class="text-sm font-extrabold text-emerald-400">5.5%</span>
+              </button>
+
+              <button
+                type="button"
+                data-rate="7.5"
+                data-strategy="moderate"
+                class="strategy-btn w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 transition flex items-center justify-between"
+              >
+                <div>
+                  <p class="text-xs font-bold text-white">Moderate</p>
+                  <p class="text-[11px] text-zinc-300">Bonds / SBN / Balanced Fund</p>
+                </div>
+                <span class="text-sm font-extrabold text-emerald-400">7.5%</span>
+              </button>
+
+              <button
+                type="button"
+                data-rate="10.0"
+                data-strategy="growth"
+                class="strategy-btn w-full text-left p-3 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-emerald-500/60 transition flex items-center justify-between"
+              >
+                <div>
+                  <p class="text-xs font-bold text-white">Growth</p>
+                  <p class="text-[11px] text-zinc-400">Index / Stocks / Mixed</p>
+                </div>
+                <span class="text-sm font-extrabold text-emerald-400">10.0%</span>
+              </button>
+            </div>
+
+            <!-- Custom Annual Return Input -->
+            <div class="mt-3 flex items-center justify-between gap-3 p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+              <label for="customRateInput" class="text-xs font-medium text-zinc-300">Custom Rate (% p.a.)</label>
+              <div class="flex items-center gap-1">
+                <input
+                  id="customRateInput"
+                  type="number"
+                  min="0"
+                  max="35"
+                  step="0.1"
+                  value="7.5"
+                  class="w-20 text-right px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-white text-sm font-bold outline-none focus:border-emerald-500"
+                />
+                <span class="text-xs font-bold text-emerald-400">%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inflation Adjustment Toggle -->
+          <div class="pt-3 border-t border-zinc-800 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-white">Adjust for 3.5% annual inflation</p>
+              <p class="text-[11px] text-zinc-400">Show in today's purchasing power</p>
+            </div>
+            <button
+              id="inflationToggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-zinc-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <span
+                id="inflationToggleKnob"
+                class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-400 shadow transition duration-200 translate-x-0"
+              ></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Column: Chart + Milestones + Summary -->
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Headline Result Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Total Cash Contributed</p>
+              <p id="projTotalContrib" class="text-lg sm:text-xl font-extrabold text-white mt-1">Rp 0</p>
+              <p id="projTotalContribSub" class="text-xs text-zinc-500 mt-0.5">Principal over 5 yrs</p>
+            </div>
+
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Investment Gain</p>
+              <p id="projTotalGain" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1">Rp 0</p>
+              <p id="projTotalGainSub" class="text-xs text-zinc-500 mt-0.5">Compounded profit</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-500/15 to-zinc-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg">
+              <p id="projFinalTitle" class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Projected Portfolio</p>
+              <p id="projFinalValue" class="text-lg sm:text-xl font-extrabold text-white mt-1">Rp 0</p>
+              <p id="projFinalSub" class="text-xs text-emerald-400 mt-0.5">Nominal future value</p>
+            </div>
+          </div>
+
+          <!-- Interactive Chart Card -->
+          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-white">Year-by-Year Growth Projection</h3>
+                <p id="chartSubtitle" class="text-xs text-zinc-400">
+                  Comparing total cash contributed vs. projected portfolio value
+                </p>
+              </div>
+              <span id="effectiveRateBadge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-semibold text-emerald-400 self-start sm:self-center">
+                7.5% p.a. nominal
+              </span>
+            </div>
+
+            <div class="relative w-full h-72 sm:h-80">
+              <canvas id="wealthChart"></canvas>
+            </div>
+          </section>
+
+          <!-- Milestone Cards (Year 1, 3, 5, 10) -->
+          <section>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400">
+                Key Wealth Milestones
+              </h3>
+              <span class="text-xs text-zinc-500">Year 1 &middot; Year 3 &middot; Year 5 &middot; Year 10</span>
+            </div>
+            <div id="milestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+          </section>
+
+          <!-- Action Buttons: Back & Copy Text Summary -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+            <button
+              id="backToStep1Btn"
+              type="button"
+              class="px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-sm transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+              </svg>
+              Back to Budget Check
+            </button>
+
+            <button
+              id="copySummaryBtn"
+              type="button"
+              class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Copy Text Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Disclaimer -->
+    <footer class="mt-12 pt-6 border-t border-zinc-800 text-center space-y-1.5">
+      <p class="text-xs text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+        <strong>Educational Disclaimer:</strong> This calculator is provided for educational and illustrative planning purposes only and does not constitute certified financial, tax, or investment advice. Actual investment returns, inflation rates, and living costs in Indonesia vary over time. Please consult a licensed financial planner for personalized guidance.
+      </p>
+      <p class="text-[11px] text-zinc-600 font-medium">
+        Finance Tool &middot; Financial Health Check Calculator by Jordi Adrianto
+      </p>
+    </footer>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================
+      // 1. CATEGORIES (14 ITEMS) & HIGH-CONTRAST COLORS
+      // =====================================================
+      const CATEGORIES = [
+        // Group 1: Fixed Commitments (Needs & Protection)
+        { id: 'housing', label: 'Housing / Rent / Mortgage', short: 'Housing', group: 'fixed', color: '#38bdf8' }, // Sky Blue
+        { id: 'house_maintenance', label: 'House Maintenance (helpers, cleaners, supplies)', short: 'House Maint.', group: 'fixed', color: '#06b6d4' }, // Cyan
+        { id: 'childcare', label: 'School, Day-care, Nanny(ies)', short: 'Childcare/School', group: 'fixed', color: '#818cf8' }, // Indigo
+        { id: 'family_allowance', label: 'Family Allowance (Parents, Wife, Siblings, etc.)', short: 'Family Allow.', group: 'fixed', color: '#93c5fd' }, // Light Blue
+        { id: 'charity', label: 'Zakat / Tithe / Charity', short: 'Zakat/Charity', group: 'fixed', color: '#c084fc' }, // Violet
+        { id: 'utilities', label: 'Basic Utilities (Electricity, Water, Internet)', short: 'Utilities', group: 'fixed', color: '#2dd4bf' }, // Teal
+        { id: 'vehicle', label: 'Car/Motorcycle Installment', short: 'Vehicle Loan', group: 'fixed', color: '#a855f7' }, // Purple
+        { id: 'insurance', label: 'Medical / Insurance', short: 'Insurance', group: 'fixed', color: '#6366f1' }, // Deep Indigo
+        { id: 'subscriptions', label: 'Subscriptions (Spotify, Netflix, Disney+, etc.)', short: 'Subscriptions', group: 'fixed', color: '#e879f9' }, // Fuchsia
+        // Group 2: Variable Lifestyle & Living
+        { id: 'meals', label: 'Meals & Groceries', short: 'Groceries', group: 'variable', color: '#facc15' }, // Yellow
+        { id: 'dining_out', label: 'Dining Out & Cafes', short: 'Dining Out', group: 'variable', color: '#fb923c' }, // Orange
+        { id: 'shopping', label: 'Shopping & Personal Care', short: 'Shopping', group: 'variable', color: '#f43f5e' }, // Rose
+        { id: 'recreation', label: 'Recreation & Hobbies', short: 'Recreation', group: 'variable', color: '#ec4899' }, // Pink
+        { id: 'unexpected', label: 'Unexpected Expense (maintenance, travel, events)', short: 'Unexpected', group: 'variable', color: '#ef4444' }, // Red
+        // Group 3: Wealth & Future (Savings & Retirement)
+        { id: 'savings', label: 'Investment & Savings', short: 'Invest & Save', group: 'wealth', color: '#10b981' }, // Emerald
+        { id: 'pension', label: 'Pension Fund', short: 'Pension Fund', group: 'wealth', color: '#84cc16' }, // Lime
+      ];
+
+      // Anchor points for smooth linear interpolation (Engel's Law)
+      // Housing cap is overridden strictly by the user's tiered rule:
+      // < 15 Jt: 25% | 15–30 Jt: 30% | 30–50 Jt: 35% | > 50 Jt: 40%
+      // Zakat / Tithe / Charity is capped at 10%.
+      const ANCHORS = [
+        {
+          income: 5_000_000,
+          tier: 'Entry Earner Tier',
+          pcts: {
+            housing: 25, house_maintenance: 2, childcare: 3, family_allowance: 5, charity: 10, utilities: 4, vehicle: 5, insurance: 3, subscriptions: 1,
+            meals: 14, dining_out: 4, shopping: 4, recreation: 3, unexpected: 2,
+            savings: 11, pension: 4,
+          },
+        },
+        {
+          income: 15_000_000,
+          tier: 'Mid Earner Tier',
+          pcts: {
+            housing: 30, house_maintenance: 2, childcare: 4, family_allowance: 5, charity: 10, utilities: 3, vehicle: 5, insurance: 3, subscriptions: 1,
+            meals: 8, dining_out: 4, shopping: 4, recreation: 3, unexpected: 2,
+            savings: 12, pension: 4,
+          },
+        },
+        {
+          income: 50_000_000,
+          tier: 'Upper-Mid Earner Tier',
+          pcts: {
+            housing: 35, house_maintenance: 2, childcare: 5, family_allowance: 5, charity: 10, utilities: 2, vehicle: 4, insurance: 3, subscriptions: 1,
+            meals: 4, dining_out: 3, shopping: 3, recreation: 3, unexpected: 2,
+            savings: 13, pension: 5,
+          },
+        },
+        {
+          income: 100_000_000,
+          tier: 'High Earner Tier',
+          pcts: {
+            housing: 40, house_maintenance: 2, childcare: 4, family_allowance: 5, charity: 10, utilities: 2, vehicle: 3, insurance: 2, subscriptions: 1,
+            meals: 3, dining_out: 2, shopping: 3, recreation: 3, unexpected: 2,
+            savings: 13, pension: 5,
+          },
+        },
+      ];
+
+      // Application State
+      const state = {
+        currentStep: 1,
+        netIncome: 15_000_000,
+        compareActual: false,
+        useActualForProjection: false,
+        manualMonthlyOverride: null, // Editable override for Step 2
+        actuals: {
+          housing: 0,
+          house_maintenance: 0,
+          childcare: 0,
+          family_allowance: 0,
+          charity: 0,
+          utilities: 0,
+          vehicle: 0,
+          insurance: 0,
+          subscriptions: 0,
+          meals: 0,
+          dining_out: 0,
+          shopping: 0,
+          recreation: 0,
+          unexpected: 0,
+          savings: 0,
+          pension: 0,
+        },
+        horizonYears: 5,
+        startingSavings: 0,
+        annualRate: 7.5,
+        strategy: 'moderate',
+        adjustInflation: false,
+      };
+
+      // Chart instances (must be null initially so they don't shadow canvas DOM IDs)
+      let budgetDonutChart = null;
+      let wealthChart = null;
+
+      function parseDigits(str) {
+        return parseInt(String(str || '').replace(/[^\d]/g, ''), 10) || 0;
+      }
+
+      function getHousingCap(income) {
+        if (income < 15_000_000) return 25;
+        if (income < 30_000_000) return 30;
+        if (income < 50_000_000) return 35;
+        return 40;
+      }
+
+      function getRecommendedPcts(income) {
+        let base;
+        if (income <= ANCHORS[0].income) {
+          base = { tier: ANCHORS[0].tier, ...ANCHORS[0].pcts };
+        } else if (income >= ANCHORS[ANCHORS.length - 1].income) {
+          const last = ANCHORS[ANCHORS.length - 1];
+          base = { tier: last.tier, ...last.pcts };
+        } else {
+          let lower = ANCHORS[0];
+          let upper = ANCHORS[1];
+          for (let i = 0; i < ANCHORS.length - 1; i++) {
+            if (income >= ANCHORS[i].income && income <= ANCHORS[i + 1].income) {
+              lower = ANCHORS[i];
+              upper = ANCHORS[i + 1];
+              break;
+            }
+          }
+          const t = (income - lower.income) / (upper.income - lower.income);
+          base = { tier: lower.tier };
+          CATEGORIES.forEach((c) => {
+            base[c.id] = lower.pcts[c.id] + (upper.pcts[c.id] - lower.pcts[c.id]) * t;
+          });
+        }
+        // Enforce exact tiered housing cap and 10% charity cap
+        const housingCap = getHousingCap(income);
+        base.housing = housingCap;
+        base.charity = 10;
+
+        // Normalize all other categories so total strictly equals 100%
+        const others = CATEGORIES.filter((c) => c.id !== 'housing' && c.id !== 'charity');
+        const otherSum = others.reduce((acc, c) => acc + base[c.id], 0);
+        const targetOtherSum = 100 - housingCap - 10;
+        let runningSum = housingCap + 10;
+
+        others.forEach((c, idx) => {
+          if (idx === others.length - 1) {
+            base[c.id] = Math.round((100 - runningSum) * 10) / 10;
+          } else {
+            const scaled = (base[c.id] / otherSum) * targetOtherSum;
+            base[c.id] = Math.round(scaled * 10) / 10;
+            runningSum += base[c.id];
+          }
+        });
+
+        return base;
+      }
+
+      function formatInputDots(num) {
+        const n = Math.round(Number(num) || 0);
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatIDR(num) {
+        const n = Math.round(Number(num) || 0);
+        const sign = n < 0 ? '-' : '';
+        return `${sign}Rp ${formatInputDots(Math.abs(n))}`;
+      }
+
+      function formatCompactPlain(num) {
+        const abs = Math.abs(Number(num) || 0);
+        const sign = num < 0 ? '-' : '';
+        if (abs >= 1_000_000_000) {
+          const val = (abs / 1_000_000_000).toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+          return `${sign}${val} Milyar`;
+        }
+        if (abs >= 1_000_000) {
+          const val = (abs / 1_000_000).toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+          return `${sign}${val} Juta`;
+        }
+        if (abs >= 1_000) {
+          const val = (abs / 1_000).toFixed(0);
+          return `${sign}${val} Rb`;
+        }
+        return `${sign}${Math.round(abs)}`;
+      }
+
+      function formatCompactIDR(num) {
+        return `Rp ${formatCompactPlain(num)}`;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMessage');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function calculateProjection(monthly, starting, annualRatePct, years, adjustInflation) {
+        const nominalAnnual = annualRatePct / 100;
+        const inflation = 0.035;
+        const effectiveAnnual = adjustInflation
+          ? (1 + nominalAnnual) / (1 + inflation) - 1
+          : nominalAnnual;
+        const monthlyRate = effectiveAnnual / 12;
+
+        const series = [];
+        let balance = starting;
+        let totalContributed = starting;
+
+        for (let y = 1; y <= years; y++) {
+          for (let m = 1; m <= 12; m++) {
+            balance = balance * (1 + monthlyRate) + monthly;
+            totalContributed += monthly;
+          }
+          series.push({
+            year: y,
+            contributed: Math.round(totalContributed),
+            portfolio: Math.round(balance),
+            gain: Math.round(balance - totalContributed),
+          });
+        }
+        return series;
+      }
+
+      // =====================================================
+      // 3. BUILD DYNAMIC ACTUAL SPENDING INPUTS (3 GROUPS)
+      // =====================================================
+      function buildActualInputs() {
+        const fixedEl = document.getElementById('actualFixedList');
+        const variableEl = document.getElementById('actualVariableList');
+        const wealthEl = document.getElementById('actualWealthList');
+        fixedEl.innerHTML = '';
+        variableEl.innerHTML = '';
+        wealthEl.innerHTML = '';
+
+        CATEGORIES.forEach((cat) => {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="actual_${cat.id}" class="text-xs font-medium text-zinc-200 flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${cat.color}"></span>
+                <span class="truncate">${cat.label}</span>
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="actual_status_${cat.id}" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">--</span>
+                <span id="actual_badge_${cat.id}" class="text-[10px] font-semibold text-zinc-400">0.0%</span>
+              </div>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400/80 text-xs font-bold">Rp</span>
+              <input
+                id="actual_${cat.id}"
+                data-cat="${cat.id}"
+                type="text"
+                inputmode="numeric"
+                value="${state.actuals[cat.id] ? formatInputDots(state.actuals[cat.id]) : ''}"
+                placeholder="0"
+                class="actual-input w-full pl-9 pr-20 py-2 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-sm font-semibold outline-none transition"
+              />
+              <span id="actual_compact_${cat.id}" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-medium text-zinc-500 pointer-events-none"></span>
+            </div>
+          `;
+          if (cat.group === 'fixed') {
+            fixedEl.appendChild(wrapper);
+          } else if (cat.group === 'variable') {
+            variableEl.appendChild(wrapper);
+          } else {
+            wealthEl.appendChild(wrapper);
+          }
+        });
+
+        document.querySelectorAll('.actual-input').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const catId = e.target.dataset.cat;
+            const val = parseDigits(e.target.value);
+            state.actuals[catId] = val;
+            e.target.value = val ? formatInputDots(val) : '';
+            renderStep1();
+            renderStep2();
+          });
+        });
+      }
+
+      // =====================================================
+      // 4. RENDER STEP 1 (BUDGET CHECK & HEALTH SCORE)
+      // =====================================================
+      function getActualGroupTotals() {
+        const fixed =
+          state.actuals.housing +
+          state.actuals.house_maintenance +
+          state.actuals.childcare +
+          state.actuals.family_allowance +
+          state.actuals.charity +
+          state.actuals.utilities +
+          state.actuals.vehicle +
+          state.actuals.insurance +
+          state.actuals.subscriptions;
+        const variable =
+          state.actuals.meals +
+          state.actuals.dining_out +
+          state.actuals.shopping +
+          state.actuals.recreation +
+          state.actuals.unexpected;
+        const wealth = state.actuals.savings + state.actuals.pension;
+        const totalAllocated = fixed + variable + wealth;
+        const unallocated = state.netIncome - totalAllocated;
+        return { fixed, variable, wealth, totalAllocated, unallocated };
+      }
+
+      function getMonthlySavingsForProjection() {
+        if (state.manualMonthlyOverride !== null) {
+          return { amount: Math.round(state.manualMonthlyOverride), source: 'Custom (Edited)' };
+        }
+        const pcts = getRecommendedPcts(state.netIncome);
+        const recWealth = (state.netIncome * (pcts.savings + pcts.pension)) / 100;
+        if (!state.compareActual || !state.useActualForProjection) {
+          return { amount: Math.round(recWealth), source: 'Recommended' };
+        }
+        const totals = getActualGroupTotals();
+        const actualInvestable = totals.wealth + Math.max(0, totals.unallocated);
+        return { amount: Math.round(actualInvestable), source: 'Actual Wealth + Surplus' };
+      }
+
+      function renderStep1() {
+        const income = state.netIncome;
+        const rec = getRecommendedPcts(income);
+
+        // Update compact badge & tier
+        document.getElementById('incomeCompactBadge').textContent = `${formatCompactPlain(income)} / month`;
+        document.getElementById('incomeTierBadge').textContent = `${rec.tier} · Housing Cap ${rec.housing}%`;
+
+        // Highlight matching quick preset chip
+        document.querySelectorAll('.preset-chip').forEach((chip) => {
+          const val = parseInt(chip.dataset.income, 10);
+          if (val === income) {
+            chip.className = 'preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 border border-emerald-400 text-zinc-950 transition';
+          } else {
+            chip.className = 'preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition';
+          }
+        });
+
+        // Stacked horizontal bar
+        const stackedBar = document.getElementById('stackedBar');
+        stackedBar.innerHTML = CATEGORIES.map((cat) => {
+          const pct = rec[cat.id];
+          return `<div style="width:${pct}%; background:${cat.color}" title="${cat.label}: ${pct}%"></div>`;
+        }).join('');
+
+        // Summary Fixed / Variable / Wealth
+        const fixedPct = Math.round(
+          (rec.housing + rec.house_maintenance + rec.childcare + rec.family_allowance + rec.charity + rec.utilities + rec.vehicle + rec.insurance + rec.subscriptions) * 10
+        ) / 10;
+        const variablePct = Math.round(
+          (rec.meals + rec.dining_out + rec.shopping + rec.recreation + rec.unexpected) * 10
+        ) / 10;
+        const wealthPct = Math.round((rec.savings + rec.pension) * 10) / 10;
+
+        document.getElementById('summaryNeedsPct').textContent = `${fixedPct}%`;
+        document.getElementById('summaryNeedsAmt').textContent = formatCompactIDR((income * fixedPct) / 100);
+        document.getElementById('summaryWantsPct').textContent = `${variablePct}%`;
+        document.getElementById('summaryWantsAmt').textContent = formatCompactIDR((income * variablePct) / 100);
+        document.getElementById('summarySavePct').textContent = `${wealthPct}%`;
+        document.getElementById('summarySaveAmt').textContent = formatCompactIDR((income * wealthPct) / 100);
+
+        document.getElementById('donutCenterPct').textContent = `${wealthPct}%`;
+        document.getElementById('donutCenterAmt').textContent = formatCompactIDR((income * wealthPct) / 100);
+
+        // Dynamic Explanation
+        const whyEl = document.getElementById('whyExplanation');
+        whyEl.textContent = `At ${formatCompactIDR(income)}/month (${rec.tier}), your healthy Housing/Mortgage cap is ${rec.housing}% (${formatIDR((income * rec.housing) / 100)}/mo) based on your income bracket. Total Wealth & Future (Investment + Pension) is targeted at ${wealthPct}% (${formatIDR((income * wealthPct) / 100)}/mo).`;
+
+        // Actuals totals & per-category status badges
+        const totals = getActualGroupTotals();
+        if (state.compareActual) {
+          CATEGORIES.forEach((cat) => {
+            const actAmt = state.actuals[cat.id];
+            const pctVal = income > 0 ? (actAmt / income) * 100 : 0;
+            const recPct = rec[cat.id];
+            const badgeEl = document.getElementById(`actual_badge_${cat.id}`);
+            const compactEl = document.getElementById(`actual_compact_${cat.id}`);
+            const statusEl = document.getElementById(`actual_status_${cat.id}`);
+
+            if (badgeEl) badgeEl.textContent = `${pctVal.toFixed(1)}%`;
+            if (compactEl) compactEl.textContent = actAmt > 0 ? formatCompactPlain(actAmt) : '';
+
+            if (statusEl) {
+              if (income <= 0) {
+                statusEl.textContent = '--';
+                statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400';
+              } else if (cat.id === 'charity') {
+                // Never write "Over" for Zakat/Tithe/Charity
+                statusEl.textContent = 'Giving';
+                statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300';
+              } else if (cat.group === 'wealth') {
+                if (pctVal >= recPct) {
+                  statusEl.textContent = 'Great';
+                  statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+                } else if (pctVal >= recPct * 0.65) {
+                  statusEl.textContent = 'Low';
+                  statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300';
+                } else {
+                  statusEl.textContent = 'Short';
+                  statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300';
+                }
+              } else {
+                if (pctVal > recPct + 2) {
+                  statusEl.textContent = 'Over';
+                  statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300';
+                } else if (pctVal > recPct) {
+                  statusEl.textContent = 'High';
+                  statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300';
+                } else {
+                  statusEl.textContent = 'OK';
+                  statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+                }
+              }
+            }
+          });
+
+          const fPct = income > 0 ? ((totals.fixed / income) * 100).toFixed(1) : '0.0';
+          const vPct = income > 0 ? ((totals.variable / income) * 100).toFixed(1) : '0.0';
+          const wPct = income > 0 ? ((totals.wealth / income) * 100).toFixed(1) : '0.0';
+          const tPct = income > 0 ? ((totals.totalAllocated / income) * 100).toFixed(1) : '0.0';
+          const uPct = income > 0 ? ((totals.unallocated / income) * 100).toFixed(1) : '0.0';
+
+          document.getElementById('subtotalFixed').textContent = `${formatIDR(totals.fixed)} (${fPct}%)`;
+          document.getElementById('subtotalVariable').textContent = `${formatIDR(totals.variable)} (${vPct}%)`;
+          document.getElementById('subtotalWealth').textContent = `${formatIDR(totals.wealth)} (${wPct}%)`;
+          document.getElementById('actualTotalAllocated').textContent = `${formatIDR(totals.totalAllocated)} (${tPct}%)`;
+
+          document.getElementById('unallocatedLabel').textContent =
+            totals.unallocated >= 0 ? 'Unallocated / Cash Surplus' : 'Budget Deficit (Overspent)';
+          document.getElementById('actualSavingsValue').textContent = formatIDR(totals.unallocated);
+          document.getElementById('actualSavingsValue').className =
+            totals.unallocated >= 0
+              ? 'text-sm sm:text-base font-bold text-emerald-400'
+              : 'text-sm sm:text-base font-bold text-rose-400';
+          document.getElementById('actualSavingsPct').textContent = `${uPct}%`;
+        }
+
+        // Health Score & Actionable Recommendations
+        const scoreCard = document.getElementById('healthScoreCard');
+        const recCard = document.getElementById('recommendationsCard');
+        const leaksEl = document.getElementById('leaksContainer');
+        const surplusEl = document.getElementById('surplusContainer');
+
+        if (state.compareActual && income > 0) {
+          scoreCard.classList.remove('hidden');
+          recCard.classList.remove('hidden');
+          let score = 100;
+
+          const recFixed = (income * fixedPct) / 100;
+          const recVar = (income * variablePct) / 100;
+          const recWealth = (income * wealthPct) / 100;
+
+          // Penalize exceeding Fixed Commitments
+          if (totals.fixed > recFixed) {
+            score -= Math.min(30, ((totals.fixed - recFixed) / income) * 120);
+          }
+          // Penalize exceeding Variable Lifestyle
+          if (totals.variable > recVar) {
+            score -= Math.min(25, ((totals.variable - recVar) / income) * 110);
+          }
+          // Reward/penalize Wealth & Future
+          if (totals.wealth < recWealth) {
+            score -= Math.min(40, ((recWealth - totals.wealth) / income) * 135);
+          }
+          // Penalize overall deficit
+          if (totals.unallocated < 0) {
+            score -= Math.min(25, (Math.abs(totals.unallocated) / income) * 150);
+          }
+
+          score = Math.max(0, Math.min(100, Math.round(score)));
+          document.getElementById('healthScoreNumber').textContent = score;
+
+          const badge = document.getElementById('healthScoreBadge');
+          const summary = document.getElementById('healthScoreSummary');
+          if (score >= 80) {
+            badge.textContent = 'Healthy';
+            badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+            summary.textContent = 'Great discipline! Your Fixed, Variable, and Wealth & Future allocations are well-balanced.';
+          } else if (score >= 55) {
+            badge.textContent = 'Needs Tuning';
+            badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+            summary.textContent = 'A few categories are above target. Check the leak analysis below to free up cash.';
+          } else {
+            badge.textContent = 'Over Budget';
+            badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+            summary.textContent = 'Your spending is significantly above recommended levels or in deficit. Prioritize stopping the biggest leaks below.';
+          }
+
+          // Detect Top Leaks (non-wealth categories exceeding recommended)
+          // Only include Zakat/Tithe/Charity if it is the #1 main contributor to the expense leak
+          const allOverages = CATEGORIES.filter((c) => c.group !== 'wealth')
+            .map((c) => {
+              const recAmt = Math.round((income * rec[c.id]) / 100);
+              const actAmt = state.actuals[c.id];
+              return { ...c, recAmt, actAmt, excess: actAmt - recAmt };
+            })
+            .filter((item) => item.excess > 0)
+            .sort((a, b) => b.excess - a.excess);
+
+          const leaks = allOverages
+            .filter((item, index) => item.id !== 'charity' || (index === 0 && totals.unallocated < 0))
+            .slice(0, 3);
+
+          if (leaks.length > 0) {
+            leaksEl.innerHTML = `
+              <div class="p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/30">
+                <p class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-2">Where to Stop the Leak</p>
+                <ul class="space-y-1.5 text-xs text-zinc-200">
+                  ${leaks
+                    .map(
+                      (l) => `
+                    <li class="flex items-center justify-between gap-2">
+                      <span>&bull; <strong>${l.short}</strong> ${l.id === 'charity' ? 'is currently the main driver of your deficit' : 'is over healthy cap by'}</span>
+                      <span class="font-bold text-rose-400 shrink-0">+${formatIDR(l.excess)}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            `;
+          } else {
+            leaksEl.innerHTML = `
+              <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+                <strong>No major spending leaks detected!</strong> All Fixed and Variable categories are within healthy targets.
+              </div>
+            `;
+          }
+
+          // Surplus / Savings Allocation Advice
+          if (totals.unallocated > 0) {
+            surplusEl.innerHTML = `
+              <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">What to Do With Your Surplus</p>
+                  <span class="text-xs font-extrabold text-white">${formatIDR(totals.unallocated)}/mo</span>
+                </div>
+                <ul class="space-y-1 text-xs text-zinc-200 leading-relaxed">
+                  <li><strong>1. Emergency Fund:</strong> If below 6x monthly expenses, park 50% in Money Market Fund (RDPU) or high-yield deposits.</li>
+                  <li><strong>2. Medium-Term Goals (1–5 yrs):</strong> Allocate 30% to Retail SBN (ORI/SR/SBR) or Fixed Income Bonds.</li>
+                  <li><strong>3. Long-Term Wealth (5–10+ yrs):</strong> Put the remaining 20% into Index Funds / Blue-Chip Equity or top up your Pension Fund.</li>
+                </ul>
+              </div>
+            `;
+          } else if (totals.unallocated < 0) {
+            surplusEl.innerHTML = `
+              <div class="p-3.5 rounded-xl bg-amber-950/35 border border-amber-500/30 text-xs text-amber-200">
+                <strong>Deficit Warning (${formatIDR(totals.unallocated)}):</strong> Pause discretionary spending (Dining Out, Shopping, Subscriptions) immediately until monthly cash flow turns positive.
+              </div>
+            `;
+          } else {
+            surplusEl.innerHTML = '';
+          }
+        } else {
+          scoreCard.classList.add('hidden');
+          recCard.classList.add('hidden');
+        }
+
+        // Category Breakdown List
+        const listEl = document.getElementById('categoryBreakdownList');
+        const groupLabelMap = {
+          fixed: 'Fixed Commitment',
+          variable: 'Variable Lifestyle',
+          wealth: 'Wealth & Future',
+        };
+        listEl.innerHTML = CATEGORIES.map((cat) => {
+          const pct = rec[cat.id];
+          const recAmt = Math.round((income * pct) / 100);
+          let feedbackHtml = '';
+
+          if (state.compareActual && income > 0) {
+            const actAmt = state.actuals[cat.id];
+            const gap = actAmt - recAmt;
+            let statusText = 'Healthy';
+            let statusClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
+            let gapText = gap === 0 ? 'On target' : `${formatIDR(Math.abs(gap))} ${gap > 0 ? 'above' : 'under'}`;
+
+            if (cat.id === 'charity') {
+              statusText = 'Giving';
+              statusClass = 'bg-purple-500/20 text-purple-300 border-purple-400/30';
+              gapText = `${((actAmt / income) * 100).toFixed(1)}% of income`;
+            } else if (cat.group === 'wealth') {
+              if (actAmt < recAmt * 0.65) {
+                statusText = 'Under Target';
+                statusClass = 'bg-rose-500/20 text-rose-300 border-rose-400/30';
+              } else if (actAmt < recAmt) {
+                statusText = 'Slightly Low';
+                statusClass = 'bg-amber-500/20 text-amber-300 border-amber-400/30';
+              } else {
+                statusText = 'On Track';
+                gapText = gap > 0 ? `+${formatIDR(gap)} bonus` : 'On target';
+              }
+            } else {
+              if (gap > income * 0.05) {
+                statusText = 'Over Budget';
+                statusClass = 'bg-rose-500/20 text-rose-300 border-rose-400/30';
+              } else if (gap > 0) {
+                statusText = 'Slightly High';
+                statusClass = 'bg-amber-500/20 text-amber-300 border-amber-400/30';
+              } else {
+                statusText = 'Healthy';
+              }
+            }
+
+            feedbackHtml = `
+              <div class="mt-2 pt-2 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-emerald-200/80">Actual: <strong class="text-white">${formatIDR(actAmt)}</strong></span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-emerald-200/70">${gapText}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusClass}">${statusText}</span>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background:${cat.color}"></span>
+                  <div class="min-w-0">
+                    <p class="text-xs sm:text-sm font-semibold text-white truncate">${cat.label}</p>
+                    <p class="text-[11px] text-zinc-500">${groupLabelMap[cat.group]}</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-sm font-bold text-white">${formatIDR(recAmt)}</p>
+                  <p class="text-[11px] font-semibold text-emerald-400">${pct}%</p>
+                </div>
+              </div>
+              ${feedbackHtml}
+            </div>
+          `;
+        }).join('');
+
+        // Update CTA subtitle
+        const projSource = getMonthlySavingsForProjection();
+        const displayMonthly = Math.max(0, projSource.amount);
+        document.getElementById('step1CtaSub').textContent = `Simulate compounding ${formatIDR(displayMonthly)}/month (${projSource.source}) over 1 to 10 years.`;
+
+        // Render / Update Donut Chart
+        updateDonutChart(rec);
+      }
+
+      function updateDonutChart(rec) {
+        const ctx = document.getElementById('budgetDonutChart').getContext('2d');
+        const data = CATEGORIES.map((c) => rec[c.id]);
+        const labels = CATEGORIES.map((c) => c.short);
+        const colors = CATEGORIES.map((c) => c.color);
+
+        if (budgetDonutChart) {
+          budgetDonutChart.data.datasets[0].data = data;
+          budgetDonutChart.update();
+          return;
+        }
+
+        budgetDonutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels,
+            datasets: [
+              {
+                data,
+                backgroundColor: colors,
+                borderColor: '#09090b',
+                borderWidth: 2,
+                hoverOffset: 8,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '68%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#09090b',
+                borderColor: '#10b981',
+                borderWidth: 1,
+                titleColor: '#f4f4f5',
+                bodyColor: '#6ee7b7',
+                callbacks: {
+                  label: (context) => {
+                    const pct = context.raw;
+                    const amt = (state.netIncome * pct) / 100;
+                    return ` ${context.label}: ${pct}% (${formatIDR(amt)})`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+
+      // =====================================================
+      // 5. RENDER STEP 2 (1–10 YEAR WEALTH PROJECTION)
+      // =====================================================
+      function renderStep2() {
+        const projSource = getMonthlySavingsForProjection();
+        const monthly = Math.max(0, projSource.amount);
+
+        const monthlyInput = document.getElementById('monthlyContributionInput');
+        if (document.activeElement !== monthlyInput) {
+          monthlyInput.value = monthly ? formatInputDots(monthly) : '0';
+        }
+        document.getElementById('monthlyContributionCompact').textContent = `${formatCompactPlain(monthly)} / month`;
+        document.getElementById('contributionSourceBadge').textContent = projSource.source;
+        document.getElementById('negativeSavingsWarning').classList.toggle('hidden', projSource.amount >= 0);
+
+        const toggleWrap = document.getElementById('projectionSourceToggleWrap');
+        toggleWrap.classList.toggle('hidden', !state.compareActual);
+        const useRecBtn = document.getElementById('useRecommendedSourceBtn');
+        const useActBtn = document.getElementById('useActualSourceBtn');
+        if (!state.useActualForProjection) {
+          useRecBtn.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-emerald-500 text-zinc-950 transition';
+          useActBtn.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-300 hover:text-white transition';
+        } else {
+          useActBtn.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-emerald-500 text-zinc-950 transition';
+          useRecBtn.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-300 hover:text-white transition';
+        }
+
+        document.getElementById('horizonLabel').textContent = `${state.horizonYears} ${state.horizonYears === 1 ? 'Year' : 'Years'}`;
+        document.getElementById('startingSavingsBadge').textContent =
+          state.startingSavings > 0
+            ? `${formatCompactPlain(state.startingSavings)} starting capital`
+            : 'Rp 0 starting capital';
+
+        const rateText = state.adjustInflation
+          ? `${state.annualRate.toFixed(1)}% p.a. (real, adj. 3.5% inflation)`
+          : `${state.annualRate.toFixed(1)}% p.a. nominal`;
+        document.getElementById('effectiveRateBadge').textContent = rateText;
+
+        // Calculate selected horizon & full 10-year series for milestones
+        const fullSeries = calculateProjection(monthly, state.startingSavings, state.annualRate, 10, state.adjustInflation);
+        const series = fullSeries.slice(0, state.horizonYears);
+        const finalPoint = series[series.length - 1];
+
+        document.getElementById('projTotalContrib').textContent = formatIDR(finalPoint.contributed);
+        document.getElementById('projTotalContribSub').textContent = `Principal over ${state.horizonYears} ${state.horizonYears === 1 ? 'yr' : 'yrs'}`;
+        document.getElementById('projTotalGain').textContent = formatIDR(finalPoint.gain);
+        document.getElementById('projTotalGainSub').textContent = state.adjustInflation ? 'Real purchasing gain' : 'Compounded profit';
+        document.getElementById('projFinalTitle').textContent = state.adjustInflation ? "Today's Purchasing Power" : 'Projected Portfolio';
+        document.getElementById('projFinalValue').textContent = formatIDR(finalPoint.portfolio);
+        document.getElementById('projFinalSub').textContent = state.adjustInflation ? 'Inflation-adjusted (3.5%)' : 'Nominal future value';
+
+        // Update Chart
+        updateWealthChart(series);
+
+        // Render Milestone Cards (Year 1, 3, 5, 10)
+        const milestoneYears = [1, 3, 5, 10];
+        const milestonesGrid = document.getElementById('milestonesGrid');
+        milestonesGrid.innerHTML = milestoneYears
+          .map((yr) => {
+            const m = fullSeries[yr - 1];
+            const isSelected = yr === state.horizonYears;
+            return `
+              <div class="p-4 rounded-2xl border ${isSelected ? 'bg-emerald-500/10 border-emerald-500' : 'bg-zinc-900 border-zinc-800'} shadow-md transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider ${isSelected ? 'text-emerald-400' : 'text-zinc-400'}">Year ${yr}</span>
+                  ${isSelected ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-zinc-950">Selected</span>' : ''}
+                </div>
+                <p class="text-base sm:text-lg font-extrabold text-white">${formatCompactIDR(m.portfolio)}</p>
+                <div class="mt-2 pt-2 border-t border-zinc-800 space-y-1 text-[11px]">
+                  <div class="flex justify-between text-zinc-400">
+                    <span>Capital</span>
+                    <span class="font-semibold text-white">${formatCompactPlain(m.contributed)}</span>
+                  </div>
+                  <div class="flex justify-between text-zinc-400">
+                    <span>Gain</span>
+                    <span class="font-semibold text-emerald-400">+${formatCompactPlain(m.gain)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function updateWealthChart(series) {
+        const ctx = document.getElementById('wealthChart').getContext('2d');
+        const labels = series.map((p) => `Year ${p.year}`);
+        const contribData = series.map((p) => p.contributed);
+        const portfolioData = series.map((p) => p.portfolio);
+
+        if (wealthChart) {
+          wealthChart.data.labels = labels;
+          wealthChart.data.datasets[0].data = portfolioData;
+          wealthChart.data.datasets[1].data = contribData;
+          wealthChart.update();
+          return;
+        }
+
+        const gradientPortfolio = ctx.createLinearGradient(0, 0, 0, 300);
+        gradientPortfolio.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
+        gradientPortfolio.addColorStop(1, 'rgba(16, 185, 129, 0.02)');
+
+        wealthChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Projected Portfolio Value',
+                data: portfolioData,
+                borderColor: '#10b981',
+                backgroundColor: gradientPortfolio,
+                fill: true,
+                tension: 0.32,
+                borderWidth: 3,
+                pointBackgroundColor: '#ecfdf5',
+                pointBorderColor: '#10b981',
+                pointBorderWidth: 2,
+                pointRadius: 4,
+              },
+              {
+                label: 'Total Cash Contributed',
+                data: contribData,
+                borderColor: '#f59e0b',
+                backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                fill: true,
+                tension: 0.1,
+                borderWidth: 2.5,
+                borderDash: [6, 5],
+                pointBackgroundColor: '#fbbf24',
+                pointRadius: 3,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  color: '#f4f4f5',
+                  font: { family: 'Inter', size: 12, weight: '600' },
+                  usePointStyle: true,
+                },
+              },
+              tooltip: {
+                backgroundColor: '#09090b',
+                borderColor: '#10b981',
+                borderWidth: 1,
+                titleColor: '#f4f4f5',
+                bodyColor: '#d4d4d8',
+                callbacks: {
+                  label: (context) => ` ${context.dataset.label}: ${formatIDR(context.raw)}`,
+                },
+              },
+            },
+            scales: {
+              x: {
+                ticks: { color: '#a1a1aa', font: { size: 11 } },
+                grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              },
+              y: {
+                ticks: {
+                  color: '#a1a1aa',
+                  font: { size: 11 },
+                  callback: (val) => formatCompactPlain(val),
+                },
+                grid: { color: 'rgba(255, 255, 255, 0.08)' },
+              },
+            },
+          },
+        });
+      }
+
+      // =====================================================
+      // 6. STEP NAVIGATION & EVENT LISTENERS
+      // =====================================================
+      function switchStep(step) {
+        state.currentStep = step;
+        const s1 = document.getElementById('step1Section');
+        const s2 = document.getElementById('step2Section');
+        const nav1 = document.getElementById('navStep1');
+        const nav2 = document.getElementById('navStep2');
+
+        if (step === 1) {
+          s1.classList.remove('hidden');
+          s2.classList.add('hidden');
+          nav1.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow';
+          nav2.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white';
+        } else {
+          s1.classList.add('hidden');
+          s2.classList.remove('hidden');
+          nav2.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow';
+          nav1.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white';
+          renderStep2();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('navStep1').addEventListener('click', () => switchStep(1));
+      document.getElementById('navStep2').addEventListener('click', () => switchStep(2));
+      document.getElementById('goToStep2Btn').addEventListener('click', () => switchStep(2));
+      document.getElementById('backToStep1Btn').addEventListener('click', () => switchStep(1));
+
+      // Net income input listener
+      document.getElementById('netIncomeInput').addEventListener('input', (e) => {
+        const val = parseDigits(e.target.value);
+        state.netIncome = val;
+        e.target.value = val ? formatInputDots(val) : '';
+        renderStep1();
+        renderStep2();
+      });
+
+      // Quick preset chips
+      document.querySelectorAll('.preset-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = parseInt(chip.dataset.income, 10);
+          state.netIncome = val;
+          document.getElementById('netIncomeInput').value = formatInputDots(val);
+          renderStep1();
+          renderStep2();
+        });
+      });
+
+      // Compare actual toggle
+      document.getElementById('compareToggle').addEventListener('click', () => {
+        state.compareActual = !state.compareActual;
+        const btn = document.getElementById('compareToggle');
+        const knob = document.getElementById('compareToggleKnob');
+        const container = document.getElementById('actualInputsContainer');
+
+        btn.setAttribute('aria-checked', String(state.compareActual));
+        if (state.compareActual) {
+          btn.classList.remove('bg-zinc-800');
+          btn.classList.add('bg-emerald-500');
+          knob.classList.remove('translate-x-0', 'bg-zinc-400');
+          knob.classList.add('translate-x-5', 'bg-zinc-950');
+          container.classList.remove('hidden');
+        } else {
+          btn.classList.add('bg-zinc-800');
+          btn.classList.remove('bg-emerald-500');
+          knob.classList.add('translate-x-0', 'bg-zinc-400');
+          knob.classList.remove('translate-x-5', 'bg-zinc-950');
+          container.classList.add('hidden');
+        }
+        renderStep1();
+        renderStep2();
+      });
+
+      // Prefill recommended into actual inputs
+      document.getElementById('prefillRecommendedBtn').addEventListener('click', () => {
+        const rec = getRecommendedPcts(state.netIncome);
+        CATEGORIES.forEach((cat) => {
+          const amt = Math.round((state.netIncome * rec[cat.id]) / 100);
+          state.actuals[cat.id] = amt;
+          const el = document.getElementById(`actual_${cat.id}`);
+          if (el) el.value = formatInputDots(amt);
+        });
+        renderStep1();
+        renderStep2();
+        showToast('Actual spending pre-filled with recommended targets.');
+      });
+
+      // Step 2 editable monthly investment & Sync back button
+      document.getElementById('monthlyContributionInput').addEventListener('input', (e) => {
+        const val = parseDigits(e.target.value);
+        state.manualMonthlyOverride = val;
+        e.target.value = val ? formatInputDots(val) : '';
+        renderStep1();
+        renderStep2();
+      });
+
+      document.getElementById('syncBackBtn').addEventListener('click', () => {
+        state.manualMonthlyOverride = null;
+        renderStep1();
+        renderStep2();
+        showToast('Monthly investment synced back from Budget Check!');
+      });
+
+      // Step 2 source toggle buttons
+      document.getElementById('useRecommendedSourceBtn').addEventListener('click', () => {
+        state.useActualForProjection = false;
+        state.manualMonthlyOverride = null;
+        renderStep1();
+        renderStep2();
+      });
+      document.getElementById('useActualSourceBtn').addEventListener('click', () => {
+        state.useActualForProjection = true;
+        state.manualMonthlyOverride = null;
+        renderStep1();
+        renderStep2();
+      });
+
+      // Horizon slider
+      document.getElementById('horizonSlider').addEventListener('input', (e) => {
+        state.horizonYears = parseInt(e.target.value, 10);
+        renderStep2();
+      });
+
+      // Starting savings input
+      document.getElementById('startingSavingsInput').addEventListener('input', (e) => {
+        const val = parseDigits(e.target.value);
+        state.startingSavings = val;
+        e.target.value = val ? formatInputDots(val) : '';
+        renderStep2();
+      });
+
+      // Strategy buttons
+      document.querySelectorAll('.strategy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rate = parseFloat(btn.dataset.rate);
+          state.annualRate = rate;
+          state.strategy = btn.dataset.strategy;
+          document.getElementById('customRateInput').value = rate.toFixed(1);
+
+          document.querySelectorAll('.strategy-btn').forEach((b) => {
+            b.className = 'strategy-btn w-full text-left p-3 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-emerald-500/60 transition flex items-center justify-between';
+          });
+          btn.className = 'strategy-btn w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 transition flex items-center justify-between';
+          renderStep2();
+        });
+      });
+
+      // Custom rate input
+      document.getElementById('customRateInput').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val >= 0 && val <= 100) {
+          state.annualRate = val;
+          renderStep2();
+        }
+      });
+
+      // Inflation toggle
+      document.getElementById('inflationToggle').addEventListener('click', () => {
+        state.adjustInflation = !state.adjustInflation;
+        const btn = document.getElementById('inflationToggle');
+        const knob = document.getElementById('inflationToggleKnob');
+        btn.setAttribute('aria-checked', String(state.adjustInflation));
+        if (state.adjustInflation) {
+          btn.classList.remove('bg-zinc-800');
+          btn.classList.add('bg-emerald-500');
+          knob.classList.remove('translate-x-0', 'bg-zinc-400');
+          knob.classList.add('translate-x-5', 'bg-zinc-950');
+        } else {
+          btn.classList.add('bg-zinc-800');
+          btn.classList.remove('bg-emerald-500');
+          knob.classList.add('translate-x-0', 'bg-zinc-400');
+          knob.classList.remove('translate-x-5', 'bg-zinc-950');
+        }
+        renderStep2();
+      });
+
+      // Copy text-only summary (uses execCommand for iFrame compatibility)
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const rec = getRecommendedPcts(state.netIncome);
+        const projSource = getMonthlySavingsForProjection();
+        const monthly = Math.max(0, projSource.amount);
+        const series = calculateProjection(monthly, state.startingSavings, state.annualRate, state.horizonYears, state.adjustInflation);
+        const finalPoint = series[series.length - 1];
+        const wealthPct = Math.round((rec.savings + rec.pension) * 10) / 10;
+
+        const lines = [
+          '📊 Financial Health Check Summary',
+          'by Jordi Adrianto',
+          '--------------------------------',
+          `Monthly Net Income: ${formatIDR(state.netIncome)} (${rec.tier})`,
+          `Recommended Wealth & Future Target: ${wealthPct}% (${formatIDR((state.netIncome * wealthPct) / 100)}/mo)`,
+        ];
+
+        if (state.compareActual) {
+          const totals = getActualGroupTotals();
+          const score = document.getElementById('healthScoreNumber').textContent;
+          lines.push(
+            `Financial Health Score: ${score}/100`,
+            `Actual Fixed Commitments: ${formatIDR(totals.fixed)}`,
+            `Actual Variable Lifestyle: ${formatIDR(totals.variable)}`,
+            `Actual Wealth & Future (Invest + Pension): ${formatIDR(totals.wealth)}`,
+            `Unallocated / Surplus: ${formatIDR(totals.unallocated)}`
+          );
+        }
+
+        lines.push(
+          '',
+          `Wealth Projection (${state.horizonYears} Years @ ${state.annualRate.toFixed(1)}% p.a.):`,
+          `- Monthly Investment (${projSource.source}): ${formatIDR(monthly)}`,
+          `- Starting Capital: ${formatIDR(state.startingSavings)}`,
+          `- Total Cash Contributed: ${formatIDR(finalPoint.contributed)}`,
+          `- Investment Gain: ${formatIDR(finalPoint.gain)}`,
+          `- Projected Portfolio${state.adjustInflation ? " (Today's Purchasing Power, 3.5% inflation)" : ''}: ${formatIDR(finalPoint.portfolio)}`
+        );
+
+        const text = lines.join('\n');
+
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Text summary copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Initialize app
+      buildActualInputs();
+      renderStep1();
+      renderStep2();
+    })();
+  </script>
+</body>
+</html>
