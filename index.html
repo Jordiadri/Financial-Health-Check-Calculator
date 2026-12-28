@@ -236,18 +236,37 @@
               <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-950 shadow transition duration-200 translate-x-5"></span>
             </button>
           </div>
+
+          <!-- Question 6: Household Grocery Headcount -->
+          <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition">
+            <div>
+              <p class="text-sm font-bold text-white">How many people are you covering for groceries?</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Uses 22-day formula with shared-kitchen discount (100% 1st person, 75% each additional).</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                id="groceryDecBtn"
+                type="button"
+                class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold text-base flex items-center justify-center transition"
+                aria-label="Decrease grocery headcount"
+              >&minus;</button>
+              <span id="groceryCountDisplay" class="w-8 text-center text-sm font-extrabold text-emerald-400">1</span>
+              <button
+                id="groceryIncBtn"
+                type="button"
+                class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold text-base flex items-center justify-center transition"
+                aria-label="Increase grocery headcount"
+              >+</button>
+            </div>
+          </div>
         </div>
 
-        <!-- Active Summary + CTA -->
-        <div class="mt-6 pt-5 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p id="intakeActiveSummary" class="text-xs font-semibold text-emerald-400">All 16 budget pockets active</p>
-            <p class="text-[11px] text-zinc-500 mt-0.5">You can change these answers anytime from the top bar.</p>
-          </div>
+        <div class="mt-6 pt-5 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p id="intakeActiveSummary" class="text-xs text-zinc-400">All 18 budget pockets active</p>
           <button
             id="startCheckupBtn"
             type="button"
-            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0"
+            class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2"
           >
             Continue to Budget Check
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -259,540 +278,510 @@
     </main>
 
     <!-- ===================================================== -->
-    <!-- STEP 1: INCOME & CURRENT SPENDING PROFILE             -->
+    <!-- STEP 1: BUDGET CHECK & ACTUAL SPENDING                -->
     <!-- ===================================================== -->
     <main id="step1Section" class="hidden mt-7 fade-in space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column: Income Input & Actual Spending -->
-        <div class="lg:col-span-5 space-y-5">
-          <!-- Net Monthly Income Card -->
-          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-lg font-bold text-white">Monthly Net Income</h2>
-                <p class="text-xs text-zinc-400">Take-home pay after tax</p>
-              </div>
-              <span id="incomeTierBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">
-                Mid Earner Tier · Housing Cap 30%
-              </span>
-            </div>
-
-            <div>
-              <div class="relative">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-sm">Rp</span>
-                <input
-                  id="netIncomeInput"
-                  type="text"
-                  inputmode="numeric"
-                  value="15.000.000"
-                  class="w-full pl-11 pr-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-xl font-extrabold outline-none transition"
-                />
-              </div>
-              <p id="incomeCompactBadge" class="text-xs text-emerald-400 font-semibold mt-1.5">15 Juta / month</p>
-            </div>
-
-            <!-- Quick Preset Chips -->
-            <div>
-              <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-2">Quick Presets</p>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-income="5000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">5 Jt</button>
-                <button type="button" data-income="10000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">10 Jt</button>
-                <button type="button" data-income="15000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 border border-emerald-400 text-zinc-950 transition">15 Jt</button>
-                <button type="button" data-income="30000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">30 Jt</button>
-                <button type="button" data-income="50000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">50 Jt</button>
-                <button type="button" data-income="100000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">100 Jt</button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Optional Actual Spending Comparison -->
-          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-bold text-white">Compare with my actual spending</h3>
-                <p class="text-xs text-zinc-400">Get a 0–100 Health Score &amp; leak analysis</p>
-              </div>
-              <button
-                id="compareToggle"
-                type="button"
-                role="switch"
-                aria-checked="false"
-                class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-zinc-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              >
-                <span
-                  id="compareToggleKnob"
-                  class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-400 shadow transition duration-200 translate-x-0"
-                ></span>
-              </button>
-            </div>
-
-            <div id="actualInputsContainer" class="hidden space-y-4 pt-2 border-t border-zinc-800">
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-xs text-zinc-400">Enter your monthly actuals below:</p>
-                <button
-                  id="prefillRecommendedBtn"
-                  type="button"
-                  class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline transition"
-                >
-                  Pre-fill Recommended
-                </button>
-              </div>
-
-              <!-- Group 1: Fixed Commitments -->
-              <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-zinc-800 space-y-3">
-                <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-sky-400">
-                    Fixed Commitments (Needs &amp; Protection)
-                  </span>
-                  <span id="subtotalFixed" class="text-[11px] font-bold text-white">Rp 0 (0%)</span>
-                </div>
-                <div id="actualFixedList" class="space-y-3"></div>
-              </div>
-
-              <!-- Group 2: Variable Lifestyle & Living -->
-              <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-zinc-800 space-y-3">
-                <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
-                    Variable Lifestyle &amp; Living
-                  </span>
-                  <span id="subtotalVariable" class="text-[11px] font-bold text-white">Rp 0 (0%)</span>
-                </div>
-                <div id="actualVariableList" class="space-y-3"></div>
-              </div>
-
-              <!-- Group 3: Wealth & Future -->
-              <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-emerald-500/30 space-y-3">
-                <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                    Wealth &amp; Future (Savings &amp; Retirement)
-                  </span>
-                  <span id="subtotalWealth" class="text-[11px] font-bold text-emerald-400">Rp 0 (0%)</span>
-                </div>
-                <div id="actualWealthList" class="space-y-3"></div>
-              </div>
-
-              <!-- Overall Total Allocated vs Unallocated Cash Surplus / Deficit -->
-              <div class="mt-4 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-zinc-400 font-medium">Total Allocated</span>
-                  <span id="actualTotalAllocated" class="font-bold text-white">Rp 0 (0%)</span>
-                </div>
-                <div class="pt-2 border-t border-zinc-800 flex items-center justify-between gap-2">
-                  <div>
-                    <p id="unallocatedLabel" class="text-xs text-zinc-300 font-medium">Unallocated / Cash Surplus</p>
-                    <p class="text-[11px] text-zinc-500">Remaining from net income</p>
-                  </div>
-                  <div class="text-right">
-                    <p id="actualSavingsValue" class="text-sm sm:text-base font-bold text-emerald-400">Rp 0</p>
-                    <p id="actualSavingsPct" class="text-[11px] font-semibold text-zinc-400">0.0%</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <!-- Right Column: Visual Output & Explanation -->
-        <div class="lg:col-span-7 space-y-5">
-          <!-- Financial Health Score Banner (only shown when Compare is ON) -->
-          <section
-            id="healthScoreCard"
-            class="hidden bg-zinc-900 border border-emerald-500/35 rounded-2xl p-5 sm:p-6 shadow-xl"
-          >
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 border-2 border-emerald-500 flex flex-col items-center justify-center shrink-0 shadow-inner">
-                  <span id="healthScoreNumber" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 leading-none">--</span>
-                  <span class="text-[10px] font-semibold text-zinc-500 mt-0.5">/ 100</span>
-                </div>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <h3 class="text-base sm:text-lg font-bold text-white">Financial Health Score</h3>
-                    <span id="healthScoreBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                      Healthy
-                    </span>
-                  </div>
-                  <p id="healthScoreSummary" class="text-xs sm:text-sm text-zinc-300 mt-1">
-                    Your spending aligns closely with the progressive target for your income tier.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Actionable Recommendations Card (Where to Stop Leaks / What to Do with Surplus) -->
-          <section
-            id="recommendationsCard"
-            class="hidden bg-zinc-900/95 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                Actionable Insights &amp; Next Steps
-              </h3>
-              <span class="text-[11px] font-semibold text-zinc-400">Personalized</span>
-            </div>
-            <div id="leaksContainer" class="space-y-2.5"></div>
-            <div id="surplusContainer" class="space-y-2.5"></div>
-          </section>
-
-          <!-- Recommended Breakdown Card + Chart -->
-          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h2 class="text-lg font-bold text-white">Recommended Healthy Budget</h2>
-                <p class="text-xs text-zinc-400">
-                  Powered by Engel's Law &amp; tiered housing cap rules
-                </p>
-              </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-semibold text-emerald-400 self-start sm:self-center">
-                Total: 100%
-              </span>
-            </div>
-
-            <!-- Horizontal Stacked Bar -->
-            <div id="stackedBar" class="w-full h-4 rounded-full overflow-hidden flex bg-zinc-950 border border-zinc-800 mb-5"></div>
-
-            <!-- Chart + Category Breakdown Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-              <!-- Donut Chart -->
-              <div class="md:col-span-5 flex flex-col items-center">
-                <div class="relative w-52 h-52 sm:w-56 sm:h-56">
-                  <canvas id="budgetDonutChart"></canvas>
-                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-4">
-                    <span class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Savings Target</span>
-                    <span id="donutCenterPct" class="text-2xl font-extrabold text-white">25%</span>
-                    <span id="donutCenterAmt" class="text-[11px] font-medium text-emerald-400 mt-0.5">Rp 3,75 Jt</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Why This Split Explanation -->
-              <div class="md:col-span-7">
-                <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
-                  <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    Why your % look like this
-                  </div>
-                  <p id="whyExplanation" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
-                </div>
-
-                <!-- Summary Pills -->
-                <div class="grid grid-cols-3 gap-2.5 mt-3">
-                  <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-                    <p class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">Fixed</p>
-                    <p id="summaryNeedsPct" class="text-base font-bold text-white mt-0.5">55%</p>
-                    <p id="summaryNeedsAmt" class="text-[10px] text-zinc-400">Rp 8,25 Jt</p>
-                  </div>
-                  <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-                    <p class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Variable</p>
-                    <p id="summaryWantsPct" class="text-base font-bold text-white mt-0.5">20%</p>
-                    <p id="summaryWantsAmt" class="text-[10px] text-zinc-400">Rp 3,00 Jt</p>
-                  </div>
-                  <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/35">
-                    <p class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">Wealth</p>
-                    <p id="summarySavePct" class="text-base font-bold text-emerald-400 mt-0.5">25%</p>
-                    <p id="summarySaveAmt" class="text-[10px] text-zinc-300">Rp 3,75 Jt</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Detailed Category Table/Cards -->
-            <div id="categoryBreakdownList" class="mt-6 space-y-2.5"></div>
-
-            <!-- CTA to Step 2 -->
-            <div class="mt-6 pt-5 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p class="text-sm font-bold text-white">Ready to see what your savings can become?</p>
-                <p id="step1CtaSub" class="text-xs text-zinc-400">
-                  Simulate compounding Rp 3.750.000/month over 1 to 10 years.
-                </p>
-              </div>
-              <button
-                id="goToStep2Btn"
-                type="button"
-                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0"
-              >
-                Project My Wealth (1–10 Yrs)
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </button>
-            </div>
-          </section>
-        </div>
-      </div>
-    </main>
-
-    <!-- ===================================================== -->
-    <!-- STEP 2: MEDIUM-TERM WEALTH PROJECTION (1–10 YEARS)    -->
-    <!-- ===================================================== -->
-    <main id="step2Section" class="hidden mt-7 fade-in space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column: Simulator Controls -->
-        <section class="lg:col-span-4 bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
-          <div>
-            <h2 class="text-lg font-bold text-white">Compounding Simulator</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">
-              Edit your monthly investment anytime, or sync back from Step 1.
-            </p>
-          </div>
-
-          <!-- Monthly Contribution (Editable + Sync Back) -->
-          <div class="p-4 rounded-xl bg-zinc-950 border border-emerald-500/30 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <label for="monthlyContributionInput" class="text-xs font-semibold text-emerald-400">Monthly Investment</label>
-              <span id="contributionSourceBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/30">
-                Recommended
+      <!-- Income Input & Presets -->
+      <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="netIncomeInput" class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                Monthly Net Income (Take-Home Pay)
+              </label>
+              <span id="incomeCompactBadge" class="text-xs font-semibold text-zinc-300 bg-zinc-950 px-2.5 py-1 rounded-lg border border-zinc-800">
+                15 Juta / month
               </span>
             </div>
             <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-sm">Rp</span>
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-base">Rp</span>
+              <input
+                id="netIncomeInput"
+                type="text"
+                inputmode="numeric"
+                value="15.000.000"
+                class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-xl font-extrabold outline-none transition"
+              />
+            </div>
+            <p id="incomeTierBadge" class="text-xs text-zinc-400 mt-2">
+              Family &amp; Asset-Building Tier (15–30 Jt) &middot; Housing Cap 30%
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-income="5000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">5 Jt</button>
+            <button type="button" data-income="10000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">10 Jt</button>
+            <button type="button" data-income="15000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 border border-emerald-400 text-zinc-950 transition">15 Jt</button>
+            <button type="button" data-income="25000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">25 Jt</button>
+            <button type="button" data-income="40000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">40 Jt</button>
+            <button type="button" data-income="75000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">75 Jt</button>
+            <button type="button" data-income="120000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">120 Jt</button>
+          </div>
+        </div>
+
+        <!-- Stacked Bar -->
+        <div class="mt-6">
+          <div id="stackedBar" class="w-full h-3.5 rounded-full overflow-hidden flex bg-zinc-950 border border-zinc-800"></div>
+          <div class="grid grid-cols-3 gap-3 mt-4">
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <p class="text-[11px] font-semibold text-zinc-400">Fixed Commitments</p>
+              <div class="flex items-baseline justify-between mt-1">
+                <span id="summaryNeedsPct" class="text-lg font-extrabold text-sky-400">0%</span>
+                <span id="summaryNeedsAmt" class="text-xs font-semibold text-zinc-300">Rp 0</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <p class="text-[11px] font-semibold text-zinc-400">Variable Lifestyle</p>
+              <div class="flex items-baseline justify-between mt-1">
+                <span id="summaryWantsPct" class="text-lg font-extrabold text-amber-400">0%</span>
+                <span id="summaryWantsAmt" class="text-xs font-semibold text-zinc-300">Rp 0</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <p class="text-[11px] font-semibold text-zinc-400">Wealth &amp; Future</p>
+              <div class="flex items-baseline justify-between mt-1">
+                <span id="summarySavePct" class="text-lg font-extrabold text-emerald-400">0%</span>
+                <span id="summarySaveAmt" class="text-xs font-semibold text-zinc-300">Rp 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare Actual Spending Toggle & Inputs -->
+      <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Compare with my actual spending</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Enter your real monthly expenses to get a 0–100 Health Score and spot cash-flow leaks.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button
+              id="prefillRecommendedBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 hover:border-emerald-500 text-xs font-semibold text-zinc-200 transition"
+            >
+              Auto-fill Recommended
+            </button>
+            <button
+              id="compareToggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-zinc-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <span id="compareToggleKnob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-400 shadow transition duration-200 translate-x-0"></span>
+            </button>
+          </div>
+        </div>
+
+        <div id="actualInputsContainer" class="hidden mt-6 pt-6 border-t border-zinc-800 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Fixed Commitments -->
+            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-zinc-800">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">Fixed Commitments</h3>
+                <span id="subtotalFixed" class="text-[11px] font-bold text-zinc-300">Rp 0 (0.0%)</span>
+              </div>
+              <div id="actualFixedList" class="space-y-3"></div>
+            </div>
+
+            <!-- Variable Lifestyle -->
+            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-zinc-800">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Variable Lifestyle</h3>
+                <span id="subtotalVariable" class="text-[11px] font-bold text-zinc-300">Rp 0 (0.0%)</span>
+              </div>
+              <div id="actualVariableList" class="space-y-3"></div>
+            </div>
+
+            <!-- Wealth & Future -->
+            <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-zinc-800">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Wealth &amp; Future</h3>
+                <span id="subtotalWealth" class="text-[11px] font-bold text-zinc-300">Rp 0 (0.0%)</span>
+              </div>
+              <div id="actualWealthList" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div>
+              <p class="text-xs text-zinc-400">Total Allocated</p>
+              <p id="actualTotalAllocated" class="text-sm sm:text-base font-bold text-white">Rp 0 (0.0%)</p>
+            </div>
+            <div class="sm:text-right">
+              <p id="unallocatedLabel" class="text-xs text-zinc-400">Unallocated / Cash Surplus</p>
+              <p class="text-sm sm:text-base font-bold text-emerald-400">
+                <span id="actualSavingsValue">Rp 0</span>
+                <span id="actualSavingsPct" class="text-xs font-semibold text-zinc-400 ml-1">(0.0%)</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Score & Actionable Recommendations (visible when compareActual is ON) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section id="healthScoreCard" class="hidden bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 shadow-xl">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Financial Health Score</p>
+              <div class="flex items-center gap-3 mt-1">
+                <span id="healthScoreNumber" class="text-4xl font-extrabold text-white">100</span>
+                <span class="text-sm text-zinc-500 font-semibold">/ 100</span>
+                <span id="healthScoreBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">Healthy</span>
+              </div>
+            </div>
+          </div>
+          <p id="healthScoreSummary" class="text-xs sm:text-sm text-zinc-300 mt-3 leading-relaxed"></p>
+        </section>
+
+        <section id="recommendationsCard" class="hidden bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 shadow-xl space-y-3">
+          <div id="leaksContainer"></div>
+          <div id="surplusContainer"></div>
+        </section>
+      </div>
+
+      <!-- Donut Chart & Category Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 shadow-xl flex flex-col">
+          <h2 class="text-base font-bold text-white mb-4">Allocation Breakdown</h2>
+          <div class="relative w-[260px] h-[260px] mx-auto my-2">
+            <canvas id="budgetDonutChart"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Wealth Target</span>
+              <span id="donutCenterPct" class="text-2xl font-extrabold text-emerald-400">0%</span>
+              <span id="donutCenterAmt" class="text-xs font-semibold text-zinc-300">Rp 0</span>
+            </div>
+          </div>
+          <p id="whyExplanation" class="text-xs text-zinc-400 leading-relaxed mt-4 pt-4 border-t border-zinc-800"></p>
+        </section>
+
+        <section class="lg:col-span-7 bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-white">Category Breakdown</h2>
+            <span class="text-[11px] font-semibold text-zinc-400">Monthly Target</span>
+          </div>
+          <div id="categoryBreakdownList" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+        </section>
+      </div>
+
+      <!-- Step 1 Bottom CTA -->
+      <section class="bg-zinc-900/90 border border-emerald-500/30 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+        <div>
+          <h3 class="text-base font-bold text-white">Ready to see what your savings can become?</h3>
+          <p id="step1CtaSub" class="text-xs text-zinc-400 mt-0.5">Simulate compounding over 1 to 10 years.</p>
+        </div>
+        <button
+          id="goToStep2Btn"
+          type="button"
+          class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0"
+        >
+          Go to Wealth Projection
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </section>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- STEP 2: 1–10 YEAR WEALTH PROJECTION                   -->
+    <!-- ===================================================== -->
+    <main id="step2Section" class="hidden mt-7 fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <button
+          id="backToStep1Btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-zinc-300 hover:text-white transition self-start"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+          </svg>
+          Back to Budget Check
+        </button>
+
+        <button
+          id="copySummaryBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition self-start sm:self-center shadow"
+        >
+          Copy Text Summary
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Controls Panel -->
+        <section class="lg:col-span-4 bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 shadow-xl space-y-5">
+          <!-- Monthly Contribution -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="monthlyContributionInput" class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                Monthly Investment
+              </label>
+              <button id="syncBackBtn" type="button" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline">
+                Sync back
+              </button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 text-sm font-bold">Rp</span>
               <input
                 id="monthlyContributionInput"
                 type="text"
                 inputmode="numeric"
                 value="0"
-                class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-xl font-extrabold outline-none transition"
+                class="w-full pl-11 pr-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 text-white text-base font-bold outline-none transition"
               />
             </div>
-            <div class="flex items-center justify-between gap-2">
-              <p id="monthlyContributionCompact" class="text-xs text-zinc-400">0 / month</p>
-              <button
-                id="syncBackBtn"
-                type="button"
-                class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                Sync back
-              </button>
+            <div class="flex items-center justify-between mt-1.5 text-[11px]">
+              <span id="monthlyContributionCompact" class="text-zinc-400">0 / month</span>
+              <span id="contributionSourceBadge" class="font-semibold text-emerald-400">Recommended</span>
             </div>
-            <div id="projectionSourceToggleWrap" class="hidden pt-2 border-t border-zinc-800 flex gap-2">
-              <button
-                id="useRecommendedSourceBtn"
-                type="button"
-                class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-emerald-500 text-zinc-950 transition"
-              >
+            <p id="negativeSavingsWarning" class="hidden mt-2 text-[11px] text-rose-400 bg-rose-950/30 border border-rose-500/30 rounded-lg p-2">
+              Your actual budget is currently in deficit, so simulated investment is floored at Rp 0 unless you edit it above.
+            </p>
+            <div id="projectionSourceToggleWrap" class="hidden flex gap-2 mt-3">
+              <button id="useRecommendedSourceBtn" type="button" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-emerald-500 text-zinc-950 transition">
                 Use Recommended
               </button>
-              <button
-                id="useActualSourceBtn"
-                type="button"
-                class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-300 hover:text-white transition"
-              >
-                Use Actual Wealth
+              <button id="useActualSourceBtn" type="button" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-300 hover:text-white transition">
+                Use Actual
               </button>
             </div>
-            <div id="negativeSavingsWarning" class="hidden mt-2 text-[11px] text-amber-300 bg-amber-950/50 border border-amber-500/30 rounded-lg p-2">
-              Your actual wealth allocation is Rp 0 or in deficit. Showing Rp 0/mo projection until expenses are reduced.
-            </div>
           </div>
 
-          <!-- Investment Horizon Slider -->
+          <!-- Starting Capital -->
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <label for="horizonSlider" class="text-sm font-semibold text-zinc-100">Investment Horizon</label>
-              <span id="horizonLabel" class="px-2.5 py-0.5 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-bold">
-                5 Years
-              </span>
-            </div>
-            <input id="horizonSlider" type="range" min="1" max="10" step="1" value="5" class="emerald-slider" />
-            <div class="flex justify-between text-[11px] text-zinc-500 mt-1.5 font-medium">
-              <span>1 Yr</span>
-              <span>3 Yrs</span>
-              <span>5 Yrs</span>
-              <span>7 Yrs</span>
-              <span>10 Yrs</span>
-            </div>
-          </div>
-
-          <!-- Starting Savings / Emergency Fund -->
-          <div>
-            <label for="startingSavingsInput" class="block text-sm font-semibold text-zinc-100 mb-2">
-              Starting Capital / Existing Savings
+            <label for="startingSavingsInput" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">
+              Starting Capital (Optional)
             </label>
             <div class="relative">
-              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-sm">Rp</span>
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm font-bold">Rp</span>
               <input
                 id="startingSavingsInput"
                 type="text"
                 inputmode="numeric"
-                value="0"
+                value=""
                 placeholder="0"
-                class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white font-bold outline-none transition"
+                class="w-full pl-11 pr-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 text-white text-sm font-semibold outline-none transition"
               />
             </div>
-            <span id="startingSavingsBadge" class="inline-block mt-1.5 text-[11px] font-medium text-zinc-400">
-              Rp 0 starting capital
-            </span>
+            <p id="startingSavingsBadge" class="text-[11px] text-zinc-500 mt-1">Rp 0 starting capital</p>
           </div>
 
-          <!-- Investment Strategy Presets -->
+          <!-- Horizon Slider -->
           <div>
-            <p class="text-sm font-semibold text-zinc-100 mb-2.5">Investment Strategy (Est. Return p.a.)</p>
-            <div class="space-y-2">
-              <button
-                type="button"
-                data-rate="5.5"
-                data-strategy="conservative"
-                class="strategy-btn w-full text-left p-3 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-emerald-500/60 transition flex items-center justify-between"
-              >
-                <div>
-                  <p class="text-xs font-bold text-white">Conservative</p>
-                  <p class="text-[11px] text-zinc-400">Deposits / Money Market / RDPU</p>
-                </div>
-                <span class="text-sm font-extrabold text-emerald-400">5.5%</span>
-              </button>
-
-              <button
-                type="button"
-                data-rate="7.5"
-                data-strategy="moderate"
-                class="strategy-btn w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 transition flex items-center justify-between"
-              >
-                <div>
-                  <p class="text-xs font-bold text-white">Moderate</p>
-                  <p class="text-[11px] text-zinc-300">Bonds / SBN / Balanced Fund</p>
-                </div>
-                <span class="text-sm font-extrabold text-emerald-400">7.5%</span>
-              </button>
-
-              <button
-                type="button"
-                data-rate="10.0"
-                data-strategy="growth"
-                class="strategy-btn w-full text-left p-3 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-emerald-500/60 transition flex items-center justify-between"
-              >
-                <div>
-                  <p class="text-xs font-bold text-white">Growth</p>
-                  <p class="text-[11px] text-zinc-400">Index / Stocks / Mixed</p>
-                </div>
-                <span class="text-sm font-extrabold text-emerald-400">10.0%</span>
-              </button>
+            <div class="flex items-center justify-between mb-2">
+              <label for="horizonSlider" class="text-xs font-bold uppercase tracking-wider text-zinc-300">Time Horizon</label>
+              <span id="horizonLabel" class="text-sm font-extrabold text-emerald-400">5 Years</span>
             </div>
-
-            <!-- Custom Annual Return Input -->
-            <div class="mt-3 flex items-center justify-between gap-3 p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
-              <label for="customRateInput" class="text-xs font-medium text-zinc-300">Custom Rate (% p.a.)</label>
-              <div class="flex items-center gap-1">
-                <input
-                  id="customRateInput"
-                  type="number"
-                  min="0"
-                  max="35"
-                  step="0.1"
-                  value="7.5"
-                  class="w-20 text-right px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-white text-sm font-bold outline-none focus:border-emerald-500"
-                />
-                <span class="text-xs font-bold text-emerald-400">%</span>
-              </div>
+            <input id="horizonSlider" type="range" min="1" max="10" step="1" value="5" class="emerald-slider" />
+            <div class="flex justify-between text-[10px] text-zinc-500 mt-1">
+              <span>1 Yr</span>
+              <span>5 Yrs</span>
+              <span>10 Yrs</span>
             </div>
           </div>
 
-          <!-- Inflation Adjustment Toggle -->
-          <div class="pt-3 border-t border-zinc-800 flex items-center justify-between gap-3">
+          <!-- Blended Return Summary -->
+          <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Blended Return</span>
+              <span id="blendedRateDisplay" class="text-base font-extrabold text-emerald-400">7.3% p.a.</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-zinc-500">Total Allocation Mix</span>
+              <span id="mixTotalBadge" class="font-bold text-emerald-400">100%</span>
+            </div>
+          </div>
+
+          <!-- Inflation Toggle -->
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-800">
             <div>
-              <p class="text-xs font-bold text-white">Adjust for 3.5% annual inflation</p>
-              <p class="text-[11px] text-zinc-400">Show in today's purchasing power</p>
+              <p class="text-xs font-semibold text-white">Adjust for 3.5% inflation</p>
+              <p id="effectiveRateBadge" class="text-[10px] text-zinc-400">7.3% p.a. nominal</p>
             </div>
             <button
               id="inflationToggle"
               type="button"
               role="switch"
               aria-checked="false"
-              class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-zinc-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-zinc-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
-              <span
-                id="inflationToggleKnob"
-                class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-400 shadow transition duration-200 translate-x-0"
-              ></span>
+              <span id="inflationToggleKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-zinc-400 shadow transition duration-200 translate-x-0"></span>
             </button>
+          </div>
+
+          <!-- Investment Quick Reference Guide (fills left column cleanly) -->
+          <div class="pt-4 border-t border-zinc-800 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Investment Quick Guide</h3>
+            <div class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80 space-y-2 text-[11px] leading-relaxed text-zinc-300">
+              <p><strong class="text-white">1. Emergency Fund First:</strong> Keep 6–12× monthly essentials in Money Market Funds (RDPU) or liquid deposits before locking cash into stocks.</p>
+              <p><strong class="text-blue-400">2. Bonds / SBN (1–5 Yrs):</strong> Ideal for down payments, education, or wedding funds. Lower volatility with predictable coupon income.</p>
+              <p><strong class="text-amber-400">3. Gold / USD (Hedge):</strong> Protects purchasing power against IDR depreciation and inflation. Good as a 15–30% portfolio anchor.</p>
+              <p><strong class="text-emerald-400">4. IHSG / Equity (5–10+ Yrs):</strong> Best for long-term compounding. Expect short-term drawdowns and stay consistent.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-200/90 leading-relaxed">
+              <strong class="text-emerald-300">Tip &mdash; Dollar-Cost Averaging:</strong> Investing a fixed amount every payday removes the stress of timing the market.
+            </div>
           </div>
         </section>
 
-        <!-- Right Column: Chart + Milestones + Summary -->
-        <div class="lg:col-span-8 space-y-5">
-          <!-- Headline Result Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-lg">
-              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Total Cash Contributed</p>
-              <p id="projTotalContrib" class="text-lg sm:text-xl font-extrabold text-white mt-1">Rp 0</p>
-              <p id="projTotalContribSub" class="text-xs text-zinc-500 mt-0.5">Principal over 5 yrs</p>
+        <!-- Chart & Summary Panel -->
+        <section class="lg:col-span-8 space-y-6">
+          <!-- 3-Asset Investment Mix Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Card 1: Bonds / SBN / Deposit -->
+            <div class="relative overflow-hidden rounded-2xl bg-zinc-900/95 border border-zinc-800 p-4 flex flex-col justify-between shadow-lg">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-blue-500"></div>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5 mt-1">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">Conservative</span>
+                  <span class="text-[10px] font-medium text-zinc-400">Low Volatility</span>
+                </div>
+                <h3 class="text-sm font-extrabold text-white mb-3">Bonds / SBN / Deposit</h3>
+
+                <label for="rateBonds" class="block text-[11px] font-semibold text-zinc-400 mb-1">Expected Annual Return (%)</label>
+                <div class="relative mb-3">
+                  <input
+                    id="rateBonds"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="100"
+                    value="5.5"
+                    class="w-full px-3 py-2 rounded-xl bg-blue-950/35 border border-blue-500/35 focus:border-blue-400 text-blue-300 text-base font-extrabold outline-none transition pr-8"
+                  />
+                  <span class="absolute right-3 top-1/2 -translate-y-1/2 text-blue-400 font-bold text-sm">%</span>
+                </div>
+
+                <div class="mb-3">
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="text-zinc-400 font-semibold">Portfolio Mix</span>
+                    <span id="allocBondsAmt" class="text-blue-300 font-bold">Rp 0/mo</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="allocBondsSlider" type="range" min="0" max="100" step="5" value="40" class="flex-1 accent-blue-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
+                    <span id="allocBondsPct" class="w-10 text-right text-xs font-extrabold text-blue-400">40%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800/80 text-[10px] text-zinc-400 leading-relaxed">
+                <strong class="text-zinc-200">5Y Ref:</strong> Indonesia 5Y Gov Bond yield hit ~8.06% in Dec 2026 (range ~5.0%–8.6% over 2022–2026). Net of tax/fees ~6.0%–7.0%.
+              </div>
             </div>
 
-            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-lg">
-              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Investment Gain</p>
-              <p id="projTotalGain" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1">Rp 0</p>
-              <p id="projTotalGainSub" class="text-xs text-zinc-500 mt-0.5">Compounded profit</p>
+            <!-- Card 2: Gold / USD -->
+            <div class="relative overflow-hidden rounded-2xl bg-zinc-900/95 border border-zinc-800 p-4 flex flex-col justify-between shadow-lg">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5 mt-1">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">Liquid Real / FX</span>
+                  <span class="text-[10px] font-medium text-zinc-400">Inflation Hedge</span>
+                </div>
+                <h3 class="text-sm font-extrabold text-white mb-3">Gold / USD</h3>
+
+                <label for="rateGold" class="block text-[11px] font-semibold text-zinc-400 mb-1">Expected Annual Return (%)</label>
+                <div class="relative mb-3">
+                  <input
+                    id="rateGold"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="100"
+                    value="7.5"
+                    class="w-full px-3 py-2 rounded-xl bg-amber-950/35 border border-amber-500/35 focus:border-amber-400 text-amber-300 text-base font-extrabold outline-none transition pr-8"
+                  />
+                  <span class="absolute right-3 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-sm">%</span>
+                </div>
+
+                <div class="mb-3">
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="text-zinc-400 font-semibold">Portfolio Mix</span>
+                    <span id="allocGoldAmt" class="text-amber-300 font-bold">Rp 0/mo</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="allocGoldSlider" type="range" min="0" max="100" step="5" value="25" class="flex-1 accent-amber-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
+                    <span id="allocGoldPct" class="w-10 text-right text-xs font-extrabold text-amber-400">25%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800/80 text-[10px] text-zinc-400 leading-relaxed">
+                <strong class="text-zinc-200">5Y Ref:</strong> Gold in IDR rose +159% over the last 5 years (~21% CAGR); USD/IDR averaged steady appreciation. Defaulted to a conservative 7.5% for long-term planning.
+              </div>
             </div>
 
-            <div class="bg-gradient-to-br from-emerald-500/15 to-zinc-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg">
-              <p id="projFinalTitle" class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Projected Portfolio</p>
-              <p id="projFinalValue" class="text-lg sm:text-xl font-extrabold text-white mt-1">Rp 0</p>
-              <p id="projFinalSub" class="text-xs text-emerald-400 mt-0.5">Nominal future value</p>
+            <!-- Card 3: IHSG / IDX Composite -->
+            <div class="relative overflow-hidden rounded-2xl bg-zinc-900/95 border border-zinc-800 p-4 flex flex-col justify-between shadow-lg">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5 mt-1">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Stock Exchange</span>
+                  <span class="text-[10px] font-medium text-zinc-400">High Volatility</span>
+                </div>
+                <h3 class="text-sm font-extrabold text-white mb-3">IHSG / IDX Composite</h3>
+
+                <label for="rateStock" class="block text-[11px] font-semibold text-zinc-400 mb-1">Expected Annual Return (%)</label>
+                <div class="relative mb-3">
+                  <input
+                    id="rateStock"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="100"
+                    value="9.0"
+                    class="w-full px-3 py-2 rounded-xl bg-emerald-950/35 border border-emerald-500/35 focus:border-emerald-400 text-emerald-300 text-base font-extrabold outline-none transition pr-8"
+                  />
+                  <span class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-sm">%</span>
+                </div>
+
+                <div class="mb-3">
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="text-zinc-400 font-semibold">Portfolio Mix</span>
+                    <span id="allocStockAmt" class="text-emerald-300 font-bold">Rp 0/mo</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="allocStockSlider" type="range" min="0" max="100" step="5" value="35" class="flex-1 accent-emerald-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer" />
+                    <span id="allocStockPct" class="w-10 text-right text-xs font-extrabold text-emerald-400">35%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800/80 text-[10px] text-zinc-400 leading-relaxed">
+                <strong class="text-zinc-200">5Y Ref:</strong> Highly volatile &mdash; IDX Composite peaked at 9,174 (Jan 2026) before pulling back to ~5,219 in Dec 2026 (-21.1% 5Y price change). Editable for your expected long-term CAGR.
+              </div>
             </div>
           </div>
 
-          <!-- Interactive Chart Card -->
-          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="text-base sm:text-lg font-bold text-white">Year-by-Year Growth Projection</h3>
-                <p id="chartSubtitle" class="text-xs text-zinc-400">
-                  Comparing total cash contributed vs. projected portfolio value
-                </p>
-              </div>
-              <span id="effectiveRateBadge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-semibold text-emerald-400 self-start sm:self-center">
-                7.5% p.a. nominal
-              </span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+              <p class="text-xs text-zinc-400">Total Cash Contributed</p>
+              <p id="projTotalContrib" class="text-lg font-extrabold text-amber-400 mt-1">Rp 0</p>
+              <p id="projTotalContribSub" class="text-[11px] text-zinc-500 mt-0.5">Principal</p>
             </div>
+            <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+              <p class="text-xs text-zinc-400">Compounded Gain</p>
+              <p id="projTotalGain" class="text-lg font-extrabold text-emerald-400 mt-1">Rp 0</p>
+              <p id="projTotalGainSub" class="text-[11px] text-zinc-500 mt-0.5">Compounded profit</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40">
+              <p id="projFinalTitle" class="text-xs text-emerald-300 font-semibold">Projected Portfolio</p>
+              <p id="projFinalValue" class="text-lg font-extrabold text-white mt-1">Rp 0</p>
+              <p id="projFinalSub" class="text-[11px] text-emerald-400/80 mt-0.5">Nominal future value</p>
+            </div>
+          </div>
 
-            <div class="relative w-full h-72 sm:h-80">
+          <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 shadow-xl">
+            <div class="h-[360px] sm:h-[400px] w-full">
               <canvas id="wealthChart"></canvas>
             </div>
-          </section>
-
-          <!-- Milestone Cards (Year 1, 3, 5, 10) -->
-          <section>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400">
-                Key Wealth Milestones
-              </h3>
-              <span class="text-xs text-zinc-500">Year 1 &middot; Year 3 &middot; Year 5 &middot; Year 10</span>
-            </div>
-            <div id="milestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-          </section>
-
-          <!-- Action Buttons: Back & Copy Text Summary -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
-            <button
-              id="backToStep1Btn"
-              type="button"
-              class="px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-sm transition flex items-center justify-center gap-2"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
-              </svg>
-              Back to Budget Check
-            </button>
-
-            <button
-              id="copySummaryBtn"
-              type="button"
-              class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              Copy Text Summary
-            </button>
           </div>
-        </div>
+
+          <div id="milestonesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </section>
       </div>
     </main>
 
@@ -909,6 +898,7 @@
           hasFamilyAllowance: true,
           hasCharity: true,
         },
+        groceryPeople: 1,
         netIncome: 15_000_000,
         compareActual: false,
         useActualForProjection: false,
@@ -935,9 +925,13 @@
         },
         horizonYears: 5,
         startingSavings: 0,
-        annualRate: 7.5,
-        strategy: 'moderate',
+        annualRate: 7.2,
         adjustInflation: false,
+        mix: {
+          bonds: { pct: 40, rate: 5.5 },
+          gold: { pct: 25, rate: 7.5 },
+          stock: { pct: 35, rate: 9.0 },
+        },
       };
 
       // Chart.js instances
@@ -965,6 +959,29 @@
         if (income < 30_000_000) return 30;
         if (income < 50_000_000) return 35;
         return 40;
+      }
+
+      // Option A: Shared-kitchen economy of scale (1.0 for 1st person, 0.75 for each additional) x 22 days
+      function getRecommendedGroceryAmount(income, people) {
+        let dailyRate = 100_000;
+        if (income >= 50_000_000) dailyRate = 200_000;
+        else if (income >= 30_000_000) dailyRate = 175_000;
+        else if (income >= 20_000_000) dailyRate = 150_000;
+        else if (income >= 10_000_000) dailyRate = 125_000;
+
+        const effectivePeople = 1 + Math.max(0, people - 1) * 0.75;
+        return Math.round(dailyRate * 22 * effectivePeople);
+      }
+
+      // Tiered Dining Out (includes commuter snacks/coffee & social dining)
+      function getRecommendedDiningOutAmount(income) {
+        if (income < 5_000_000) return 250_000;
+        if (income < 10_000_000) return 350_000;
+        if (income < 20_000_000) return 1_000_000;
+        if (income < 35_000_000) return 1_500_000;
+        if (income < 50_000_000) return 3_500_000;
+        if (income < 75_000_000) return 5_000_000;
+        return 8_000_000;
       }
 
       function getRecommendedPcts(income) {
@@ -1021,15 +1038,23 @@
           if (base.utilities < minUtilPct) {
             base.utilities = Math.round(minUtilPct * 10) / 10;
           }
+
+          // Tiered Groceries (Option A: shared-kitchen 0.75x) & Dining Out
+          const recGroceryAmt = getRecommendedGroceryAmount(income, state.groceryPeople);
+          const recDiningAmt = getRecommendedDiningOutAmount(income);
+          base.meals = Math.min(45, Math.round((recGroceryAmt / income) * 1000) / 10);
+          base.dining_out = Math.min(20, Math.round((recDiningAmt / income) * 1000) / 10);
         }
 
         // Normalize all other active categories so total strictly equals 100%
-        const fixedFloors = ['housing', 'charity', 'subscriptions', 'utilities'];
+        const fixedFloors = ['housing', 'charity', 'subscriptions', 'utilities', 'meals', 'dining_out'];
         const lockedSum =
           housingCap +
           charityCap +
           (activeIds.has('subscriptions') ? base.subscriptions : 0) +
-          (activeIds.has('utilities') ? base.utilities : 0);
+          (activeIds.has('utilities') ? base.utilities : 0) +
+          (activeIds.has('meals') ? base.meals : 0) +
+          (activeIds.has('dining_out') ? base.dining_out : 0);
         const others = activeCats.filter((c) => !fixedFloors.includes(c.id));
         const otherSum = others.reduce((acc, c) => acc + base[c.id], 0);
         const targetOtherSum = Math.max(0, 100 - lockedSum);
@@ -1607,8 +1632,9 @@
           },
           options: {
             responsive: true,
-            maintainAspectRatio: true,
-            cutout: '68%',
+            maintainAspectRatio: false,
+            layout: { padding: 10 },
+            cutout: '70%',
             plugins: {
               legend: { display: false },
               tooltip: {
@@ -1616,11 +1642,11 @@
                 borderColor: '#10b981',
                 borderWidth: 1,
                 titleColor: '#f4f4f5',
-                bodyColor: '#6ee7b7',
+                bodyColor: '#d4d4d8',
                 callbacks: {
                   label: (context) => {
                     const pct = context.raw;
-                    const amt = (state.netIncome * pct) / 100;
+                    const amt = Math.round((state.netIncome * pct) / 100);
                     return ` ${context.label}: ${pct}% (${formatIDR(amt)})`;
                   },
                 },
@@ -1630,12 +1656,29 @@
         });
       }
 
+      function getBlendedMixStats() {
+        const b = state.mix.bonds;
+        const g = state.mix.gold;
+        const s = state.mix.stock;
+        const totalPct = b.pct + g.pct + s.pct;
+        if (totalPct <= 0) {
+          return { totalPct: 0, blendedRate: 0, wBonds: 0, wGold: 0, wStock: 0 };
+        }
+        const wBonds = b.pct / totalPct;
+        const wGold = g.pct / totalPct;
+        const wStock = s.pct / totalPct;
+        const blendedRate = wBonds * b.rate + wGold * g.rate + wStock * s.rate;
+        return { totalPct, blendedRate, wBonds, wGold, wStock };
+      }
+
       // =====================================================
       // 5. RENDER STEP 2 (1–10 YEAR WEALTH PROJECTION)
       // =====================================================
       function renderStep2() {
         const projSource = getMonthlySavingsForProjection();
         const monthly = Math.max(0, projSource.amount);
+        const mixStats = getBlendedMixStats();
+        state.annualRate = mixStats.blendedRate;
 
         const monthlyInput = document.getElementById('monthlyContributionInput');
         if (document.activeElement !== monthlyInput) {
@@ -1644,6 +1687,19 @@
         document.getElementById('monthlyContributionCompact').textContent = `${formatCompactPlain(monthly)} / month`;
         document.getElementById('contributionSourceBadge').textContent = projSource.source;
         document.getElementById('negativeSavingsWarning').classList.toggle('hidden', projSource.amount >= 0);
+
+        // Update 3-Asset Mix UI
+        document.getElementById('allocBondsPct').textContent = `${state.mix.bonds.pct}%`;
+        document.getElementById('allocGoldPct').textContent = `${state.mix.gold.pct}%`;
+        document.getElementById('allocStockPct').textContent = `${state.mix.stock.pct}%`;
+        document.getElementById('allocBondsAmt').textContent = `${formatCompactIDR(monthly * mixStats.wBonds)}/mo`;
+        document.getElementById('allocGoldAmt').textContent = `${formatCompactIDR(monthly * mixStats.wGold)}/mo`;
+        document.getElementById('allocStockAmt').textContent = `${formatCompactIDR(monthly * mixStats.wStock)}/mo`;
+
+        document.getElementById('blendedRateDisplay').textContent = `${mixStats.blendedRate.toFixed(1)}% p.a.`;
+        const mixTotalBadge = document.getElementById('mixTotalBadge');
+        mixTotalBadge.textContent = mixStats.totalPct === 100 ? '100%' : `${mixStats.totalPct}% (normalized)`;
+        mixTotalBadge.className = mixStats.totalPct === 100 ? 'font-bold text-emerald-400' : 'font-bold text-amber-400';
 
         const toggleWrap = document.getElementById('projectionSourceToggleWrap');
         toggleWrap.classList.toggle('hidden', !state.compareActual);
@@ -1909,6 +1965,25 @@
         });
       });
 
+      // Grocery headcount stepper (Step 0)
+      const groceryCountDisplay = document.getElementById('groceryCountDisplay');
+      document.getElementById('groceryDecBtn').addEventListener('click', () => {
+        if (state.groceryPeople > 1) {
+          state.groceryPeople -= 1;
+          groceryCountDisplay.textContent = state.groceryPeople;
+          renderStep1();
+          renderStep2();
+        }
+      });
+      document.getElementById('groceryIncBtn').addEventListener('click', () => {
+        if (state.groceryPeople < 12) {
+          state.groceryPeople += 1;
+          groceryCountDisplay.textContent = state.groceryPeople;
+          renderStep1();
+          renderStep2();
+        }
+      });
+
       // Compare actual toggle
       document.getElementById('compareToggle').addEventListener('click', () => {
         state.compareActual = !state.compareActual;
@@ -1992,29 +2067,23 @@
         renderStep2();
       });
 
-      // Strategy buttons
-      document.querySelectorAll('.strategy-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const rate = parseFloat(btn.dataset.rate);
-          state.annualRate = rate;
-          state.strategy = btn.dataset.strategy;
-          document.getElementById('customRateInput').value = rate.toFixed(1);
-
-          document.querySelectorAll('.strategy-btn').forEach((b) => {
-            b.className = 'strategy-btn w-full text-left p-3 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-emerald-500/60 transition flex items-center justify-between';
-          });
-          btn.className = 'strategy-btn w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 transition flex items-center justify-between';
+      // 3-Asset Investment Mix Listeners
+      [
+        { key: 'bonds', rateId: 'rateBonds', sliderId: 'allocBondsSlider' },
+        { key: 'gold', rateId: 'rateGold', sliderId: 'allocGoldSlider' },
+        { key: 'stock', rateId: 'rateStock', sliderId: 'allocStockSlider' },
+      ].forEach(({ key, rateId, sliderId }) => {
+        document.getElementById(rateId).addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val >= 0 && val <= 100) {
+            state.mix[key].rate = val;
+            renderStep2();
+          }
+        });
+        document.getElementById(sliderId).addEventListener('input', (e) => {
+          state.mix[key].pct = parseInt(e.target.value, 10) || 0;
           renderStep2();
         });
-      });
-
-      // Custom rate input
-      document.getElementById('customRateInput').addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!isNaN(val) && val >= 0 && val <= 100) {
-          state.annualRate = val;
-          renderStep2();
-        }
       });
 
       // Inflation toggle
@@ -2068,7 +2137,8 @@
 
         lines.push(
           '',
-          `Wealth Projection (${state.horizonYears} Years @ ${state.annualRate.toFixed(1)}% p.a.):`,
+          `Wealth Projection (${state.horizonYears} Years @ ${state.annualRate.toFixed(1)}% p.a. blended):`,
+          `- Mix: Bonds/SBN ${state.mix.bonds.pct}% (${state.mix.bonds.rate}%), Gold/USD ${state.mix.gold.pct}% (${state.mix.gold.rate}%), IHSG ${state.mix.stock.pct}% (${state.mix.stock.rate}%)`,
           `- Monthly Investment (${projSource.source}): ${formatIDR(monthly)}`,
           `- Starting Capital: ${formatIDR(state.startingSavings)}`,
           `- Total Cash Contributed: ${formatIDR(finalPoint.contributed)}`,
