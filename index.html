@@ -121,19 +121,28 @@
       <!-- Wizard Step Switcher -->
       <nav aria-label="Wizard steps" class="inline-flex p-1.5 rounded-2xl bg-zinc-900 border border-zinc-800 self-start sm:self-center shadow-lg">
         <button
+          id="navStep0"
+          type="button"
+          class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow"
+        >
+          <span class="step-num w-5 h-5 rounded-full bg-zinc-950/20 text-zinc-950 flex items-center justify-center text-xs font-bold">1</span>
+          <span class="hidden sm:inline">Checkup</span>
+          <span class="sm:hidden">Profile</span>
+        </button>
+        <button
           id="navStep1"
           type="button"
-          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow"
+          class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white"
         >
-          <span class="w-5 h-5 rounded-full bg-zinc-950/20 flex items-center justify-center text-xs font-bold">1</span>
+          <span class="step-num w-5 h-5 rounded-full bg-zinc-800 text-zinc-200 flex items-center justify-center text-xs font-bold">2</span>
           Budget Check
         </button>
         <button
           id="navStep2"
           type="button"
-          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white"
+          class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white"
         >
-          <span class="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold">2</span>
+          <span class="step-num w-5 h-5 rounded-full bg-zinc-800 text-zinc-200 flex items-center justify-center text-xs font-bold">3</span>
           Wealth Projection
         </button>
       </nav>
@@ -153,83 +162,155 @@
     </div>
 
     <!-- ===================================================== -->
+    <!-- STEP 0: PERSONAL FINANCIAL CHECKUP (INTAKE PROFILE)   -->
+    <!-- ===================================================== -->
+    <main id="step0Section" class="mt-7 fade-in max-w-3xl mx-auto space-y-6">
+      <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="flex items-start gap-4 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center shrink-0 text-emerald-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Step 1 of 3 &middot; Financial Intake</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Let&apos;s tailor your checkup first</h2>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+              Just like a physical checkup, answer a few quick questions so we only include relevant pockets. Any category you turn off will be <strong class="text-zinc-200">automatically redistributed</strong> to your other pockets and savings.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-3" id="intakeQuestionsList">
+          <!-- Question 1: Housing -->
+          <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition">
+            <div>
+              <p class="text-sm font-bold text-white">Do you pay Rent or Mortgage?</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Turn off if you already own a paid-off home or live with parents.</p>
+            </div>
+            <button type="button" data-profile="hasHousing" class="profile-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500" role="switch" aria-checked="true">
+              <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-950 shadow transition duration-200 translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- Question 2: Children -->
+          <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition">
+            <div>
+              <p class="text-sm font-bold text-white">Do you have children (School / Day-care / Nanny)?</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Turn off if you don&apos;t currently pay for childcare or schooling.</p>
+            </div>
+            <button type="button" data-profile="hasKids" class="profile-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500" role="switch" aria-checked="true">
+              <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-950 shadow transition duration-200 translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- Question 3: Vehicle Installment -->
+          <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition">
+            <div>
+              <p class="text-sm font-bold text-white">Do you have a Car / Motorcycle Installment?</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Turn off if you don&apos;t have a vehicle loan or rely on public transit.</p>
+            </div>
+            <button type="button" data-profile="hasVehicle" class="profile-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500" role="switch" aria-checked="true">
+              <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-950 shadow transition duration-200 translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- Question 4: Family Allowance -->
+          <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition">
+            <div>
+              <p class="text-sm font-bold text-white">Do you give Family Allowance?</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Monthly support for parents, spouse, siblings, or extended family.</p>
+            </div>
+            <button type="button" data-profile="hasFamilyAllowance" class="profile-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500" role="switch" aria-checked="true">
+              <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-950 shadow transition duration-200 translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- Question 5: Zakat / Tithe / Charity -->
+          <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition">
+            <div>
+              <p class="text-sm font-bold text-white">Do you allocate Zakat / Tithe / Charity?</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Capped at 10% when enabled; never marked &quot;Over&quot; unless it drives a deficit.</p>
+            </div>
+            <button type="button" data-profile="hasCharity" class="profile-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500" role="switch" aria-checked="true">
+              <span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-zinc-950 shadow transition duration-200 translate-x-5"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Summary + CTA -->
+        <div class="mt-6 pt-5 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p id="intakeActiveSummary" class="text-xs font-semibold text-emerald-400">All 16 budget pockets active</p>
+            <p class="text-[11px] text-zinc-500 mt-0.5">You can change these answers anytime from the top bar.</p>
+          </div>
+          <button
+            id="startCheckupBtn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0"
+          >
+            Continue to Budget Check
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================== -->
     <!-- STEP 1: INCOME & CURRENT SPENDING PROFILE             -->
     <!-- ===================================================== -->
-    <main id="step1Section" class="mt-7 fade-in space-y-6">
+    <main id="step1Section" class="hidden mt-7 fade-in space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column: Inputs -->
+        <!-- Left Column: Income Input & Actual Spending -->
         <div class="lg:col-span-5 space-y-5">
-          <!-- Monthly Net Income Card -->
-          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <label for="netIncomeInput" class="text-sm font-semibold text-zinc-100">
-                Monthly Net Income (Take-Home Pay)
-              </label>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-950 text-emerald-400 border border-zinc-800">
-                IDR Only
+          <!-- Net Monthly Income Card -->
+          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-white">Monthly Net Income</h2>
+                <p class="text-xs text-zinc-400">Take-home pay after tax</p>
+              </div>
+              <span id="incomeTierBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">
+                Mid Earner Tier · Housing Cap 30%
               </span>
             </div>
 
-            <div class="relative">
-              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-base select-none">
-                Rp
-              </span>
-              <input
-                id="netIncomeInput"
-                type="text"
-                inputmode="numeric"
-                value="15.000.000"
-                placeholder="0"
-                class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-xl font-bold outline-none transition"
-              />
-            </div>
-
-            <!-- Compact Badge Underneath -->
-            <div class="mt-2.5 flex items-center justify-between gap-2">
-              <span id="incomeCompactBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-                15 Juta / month
-              </span>
-              <span id="incomeTierBadge" class="text-xs font-medium text-zinc-400">
-                Mid Earner Tier
-              </span>
+            <div>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-bold text-sm">Rp</span>
+                <input
+                  id="netIncomeInput"
+                  type="text"
+                  inputmode="numeric"
+                  value="15.000.000"
+                  class="w-full pl-11 pr-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white text-xl font-extrabold outline-none transition"
+                />
+              </div>
+              <p id="incomeCompactBadge" class="text-xs text-emerald-400 font-semibold mt-1.5">15 Juta / month</p>
             </div>
 
             <!-- Quick Preset Chips -->
-            <div class="mt-4">
-              <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-2">
-                Quick Presets
-              </p>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-2">Quick Presets</p>
               <div class="flex flex-wrap gap-2">
-                <button type="button" data-income="5000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
-                  5 Juta
-                </button>
-                <button type="button" data-income="10000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
-                  10 Juta
-                </button>
-                <button type="button" data-income="15000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 border border-emerald-400 text-zinc-950 transition">
-                  15 Juta
-                </button>
-                <button type="button" data-income="25000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
-                  25 Juta
-                </button>
-                <button type="button" data-income="50000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
-                  50 Juta
-                </button>
-                <button type="button" data-income="100000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
-                  100 Juta
-                </button>
+                <button type="button" data-income="5000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">5 Jt</button>
+                <button type="button" data-income="10000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">10 Jt</button>
+                <button type="button" data-income="15000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 border border-emerald-400 text-zinc-950 transition">15 Jt</button>
+                <button type="button" data-income="30000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">30 Jt</button>
+                <button type="button" data-income="50000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">50 Jt</button>
+                <button type="button" data-income="100000000" class="preset-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:bg-emerald-500 hover:text-zinc-950 transition">100 Jt</button>
               </div>
             </div>
           </section>
 
-          <!-- Optional Actual Spending Comparison Toggle Card -->
-          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
-            <div class="flex items-start justify-between gap-4">
+          <!-- Optional Actual Spending Comparison -->
+          <section class="bg-zinc-900/90 backdrop-blur border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between gap-3">
               <div>
-                <h2 class="text-sm font-bold text-white">Compare with my actual spending</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">
-                  Toggle on to input your current monthly expenses and get a 0–100 Financial Health Score.
-                </p>
+                <h3 class="text-base font-bold text-white">Compare with my actual spending</h3>
+                <p class="text-xs text-zinc-400">Get a 0–100 Health Score &amp; leak analysis</p>
               </div>
               <button
                 id="compareToggle"
@@ -245,18 +326,15 @@
               </button>
             </div>
 
-            <!-- Collapsible Actual Spending Inputs -->
-            <div id="actualInputsContainer" class="hidden mt-5 pt-5 border-t border-zinc-800 space-y-5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  Actual Monthly Allocation
-                </span>
+            <div id="actualInputsContainer" class="hidden space-y-4 pt-2 border-t border-zinc-800">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs text-zinc-400">Enter your monthly actuals below:</p>
                 <button
                   id="prefillRecommendedBtn"
                   type="button"
-                  class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                  class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline transition"
                 >
-                  Auto-fill recommended
+                  Pre-fill Recommended
                 </button>
               </div>
 
@@ -745,12 +823,14 @@
         { id: 'family_allowance', label: 'Family Allowance (Parents, Wife, Siblings, etc.)', short: 'Family Allow.', group: 'fixed', color: '#93c5fd' }, // Light Blue
         { id: 'charity', label: 'Zakat / Tithe / Charity', short: 'Zakat/Charity', group: 'fixed', color: '#c084fc' }, // Violet
         { id: 'utilities', label: 'Basic Utilities (Electricity, Water, Internet)', short: 'Utilities', group: 'fixed', color: '#2dd4bf' }, // Teal
-        { id: 'vehicle', label: 'Car/Motorcycle Installment', short: 'Vehicle Loan', group: 'fixed', color: '#a855f7' }, // Purple
+        { id: 'vehicle', label: 'Car/Motorcycle Installment (Max 1-yr salary / 4 yrs)', short: 'Vehicle Loan', group: 'fixed', color: '#a855f7' }, // Purple
         { id: 'insurance', label: 'Medical / Insurance', short: 'Insurance', group: 'fixed', color: '#6366f1' }, // Deep Indigo
         { id: 'subscriptions', label: 'Subscriptions (Spotify, Netflix, Disney+, etc.)', short: 'Subscriptions', group: 'fixed', color: '#e879f9' }, // Fuchsia
         // Group 2: Variable Lifestyle & Living
         { id: 'meals', label: 'Meals & Groceries', short: 'Groceries', group: 'variable', color: '#facc15' }, // Yellow
         { id: 'dining_out', label: 'Dining Out & Cafes', short: 'Dining Out', group: 'variable', color: '#fb923c' }, // Orange
+        { id: 'transport_public', label: 'Taxi & Public Transport', short: 'Taxi & Transit', group: 'variable', color: '#34d399' }, // Light Emerald
+        { id: 'fuel_toll_parking', label: 'Fuel, Toll & Parking Fee', short: 'Fuel/Toll/Park', group: 'variable', color: '#fb7185' }, // Soft Rose
         { id: 'shopping', label: 'Shopping & Personal Care', short: 'Shopping', group: 'variable', color: '#f43f5e' }, // Rose
         { id: 'recreation', label: 'Recreation & Hobbies', short: 'Recreation', group: 'variable', color: '#ec4899' }, // Pink
         { id: 'unexpected', label: 'Unexpected Expense (maintenance, travel, events)', short: 'Unexpected', group: 'variable', color: '#ef4444' }, // Red
@@ -759,52 +839,76 @@
         { id: 'pension', label: 'Pension Fund', short: 'Pension Fund', group: 'wealth', color: '#84cc16' }, // Lime
       ];
 
-      // Anchor points for smooth linear interpolation (Engel's Law)
-      // Housing cap is overridden strictly by the user's tiered rule:
-      // < 15 Jt: 25% | 15–30 Jt: 30% | 30–50 Jt: 35% | > 50 Jt: 40%
-      // Zakat / Tithe / Charity is capped at 10%.
+      // 6-Tier Indonesian Income Brackets
+      // Vehicle Loan cap: 1x annual salary financed over 4 years = 25% of monthly income
+      // Wealth & Future target: realistic 10–20% range across tiers
       const ANCHORS = [
         {
           income: 5_000_000,
-          tier: 'Entry Earner Tier',
+          tier: 'Survival & Foundation Tier (< 7 Jt)',
           pcts: {
-            housing: 25, house_maintenance: 2, childcare: 3, family_allowance: 5, charity: 10, utilities: 4, vehicle: 5, insurance: 3, subscriptions: 1,
-            meals: 14, dining_out: 4, shopping: 4, recreation: 3, unexpected: 2,
-            savings: 11, pension: 4,
+            housing: 25, house_maintenance: 1, childcare: 2, family_allowance: 5, charity: 5, utilities: 4, vehicle: 15, insurance: 2, subscriptions: 1,
+            meals: 14, dining_out: 3, transport_public: 4, fuel_toll_parking: 3, shopping: 3, recreation: 2, unexpected: 1,
+            savings: 8, pension: 2, // 10% total wealth
           },
         },
         {
-          income: 15_000_000,
-          tier: 'Mid Earner Tier',
+          income: 10_000_000,
+          tier: 'Stabilization Tier (7–15 Jt)',
           pcts: {
-            housing: 30, house_maintenance: 2, childcare: 4, family_allowance: 5, charity: 10, utilities: 3, vehicle: 5, insurance: 3, subscriptions: 1,
-            meals: 8, dining_out: 4, shopping: 4, recreation: 3, unexpected: 2,
-            savings: 12, pension: 4,
+            housing: 25, house_maintenance: 2, childcare: 3, family_allowance: 5, charity: 5, utilities: 3, vehicle: 18, insurance: 3, subscriptions: 1,
+            meals: 9, dining_out: 3, transport_public: 3, fuel_toll_parking: 3, shopping: 3, recreation: 2, unexpected: 1,
+            savings: 8, pension: 3, // 11% total wealth
           },
         },
         {
-          income: 50_000_000,
-          tier: 'Upper-Mid Earner Tier',
+          income: 22_500_000,
+          tier: 'Family & Asset-Building Tier (15–30 Jt)',
           pcts: {
-            housing: 35, house_maintenance: 2, childcare: 5, family_allowance: 5, charity: 10, utilities: 2, vehicle: 4, insurance: 3, subscriptions: 1,
-            meals: 4, dining_out: 3, shopping: 3, recreation: 3, unexpected: 2,
-            savings: 13, pension: 5,
+            housing: 30, house_maintenance: 2, childcare: 4, family_allowance: 4, charity: 5, utilities: 2.5, vehicle: 18, insurance: 3, subscriptions: 0.5,
+            meals: 6, dining_out: 3, transport_public: 2, fuel_toll_parking: 2.5, shopping: 2.5, recreation: 2, unexpected: 1,
+            savings: 9, pension: 3, // 12% total wealth
           },
         },
         {
-          income: 100_000_000,
-          tier: 'High Earner Tier',
+          income: 40_000_000,
+          tier: 'Acceleration Tier (30–50 Jt)',
           pcts: {
-            housing: 40, house_maintenance: 2, childcare: 4, family_allowance: 5, charity: 10, utilities: 2, vehicle: 3, insurance: 2, subscriptions: 1,
-            meals: 3, dining_out: 2, shopping: 3, recreation: 3, unexpected: 2,
-            savings: 13, pension: 5,
+            housing: 35, house_maintenance: 2, childcare: 4, family_allowance: 4, charity: 5, utilities: 2, vehicle: 15, insurance: 2.5, subscriptions: 0.5,
+            meals: 4.5, dining_out: 2.5, transport_public: 1.5, fuel_toll_parking: 2, shopping: 2.5, recreation: 2, unexpected: 1,
+            savings: 10, pension: 4, // 14% total wealth
+          },
+        },
+        {
+          income: 75_000_000,
+          tier: 'High-Cashflow Tier (50–100 Jt)',
+          pcts: {
+            housing: 40, house_maintenance: 2, childcare: 3, family_allowance: 3, charity: 5, utilities: 1.5, vehicle: 12, insurance: 2.5, subscriptions: 0.5,
+            meals: 3, dining_out: 2.5, transport_public: 1, fuel_toll_parking: 2, shopping: 2, recreation: 2, unexpected: 1,
+            savings: 12, pension: 5, // 17% total wealth
+          },
+        },
+        {
+          income: 120_000_000,
+          tier: 'Wealth Preservation & FIRE Tier (> 100 Jt)',
+          pcts: {
+            housing: 40, house_maintenance: 2, childcare: 3, family_allowance: 3, charity: 5, utilities: 1.5, vehicle: 10, insurance: 2, subscriptions: 0.5,
+            meals: 2.5, dining_out: 2, transport_public: 1, fuel_toll_parking: 1.5, shopping: 2, recreation: 2, unexpected: 2,
+            savings: 14, pension: 6, // 20% total wealth
           },
         },
       ];
 
       // Application State
       const state = {
-        currentStep: 1,
+        currentStep: 0,
+        profile: {
+          hasHousing: true,
+          hasKids: true,
+          hasVehicle: true,
+          hasFamilyAllowance: true,
+          hasCharity: true,
+        },
         netIncome: 15_000_000,
         compareActual: false,
         useActualForProjection: false,
@@ -821,6 +925,8 @@
           subscriptions: 0,
           meals: 0,
           dining_out: 0,
+          transport_public: 0,
+          fuel_toll_parking: 0,
           shopping: 0,
           recreation: 0,
           unexpected: 0,
@@ -834,12 +940,24 @@
         adjustInflation: false,
       };
 
-      // Chart instances (must be null initially so they don't shadow canvas DOM IDs)
+      // Chart.js instances
       let budgetDonutChart = null;
       let wealthChart = null;
 
+      // Helper to strip non-digits from formatted IDR inputs
       function parseDigits(str) {
-        return parseInt(String(str || '').replace(/[^\d]/g, ''), 10) || 0;
+        return parseInt(String(str || '').replace(/\D/g, ''), 10) || 0;
+      }
+
+      function getActiveCategories() {
+        return CATEGORIES.filter((cat) => {
+          if (cat.id === 'housing' && !state.profile.hasHousing) return false;
+          if (cat.id === 'childcare' && !state.profile.hasKids) return false;
+          if (cat.id === 'vehicle' && !state.profile.hasVehicle) return false;
+          if (cat.id === 'family_allowance' && !state.profile.hasFamilyAllowance) return false;
+          if (cat.id === 'charity' && !state.profile.hasCharity) return false;
+          return true;
+        });
       }
 
       function getHousingCap(income) {
@@ -872,22 +990,56 @@
             base[c.id] = lower.pcts[c.id] + (upper.pcts[c.id] - lower.pcts[c.id]) * t;
           });
         }
-        // Enforce exact tiered housing cap and 10% charity cap
-        const housingCap = getHousingCap(income);
-        base.housing = housingCap;
-        base.charity = 10;
+        // Apply user's intake profile: zero out disabled pockets
+        const activeCats = getActiveCategories();
+        const activeIds = new Set(activeCats.map((c) => c.id));
+        CATEGORIES.forEach((c) => {
+          if (!activeIds.has(c.id)) base[c.id] = 0;
+        });
 
-        // Normalize all other categories so total strictly equals 100%
-        const others = CATEGORIES.filter((c) => c.id !== 'housing' && c.id !== 'charity');
+        // Enforce exact tiered housing cap (if active) and 10% charity cap (if active)
+        const housingCap = state.profile.hasHousing ? getHousingCap(income) : 0;
+        const charityCap = state.profile.hasCharity ? 10 : 0;
+        if (state.profile.hasHousing) base.housing = housingCap;
+        if (state.profile.hasCharity) base.charity = charityCap;
+
+        // Realistic minimum floors for Subscriptions/Internet (min 250k) & Utilities/Electricity (250k / 500k-1M / up to 1.5M)
+        if (income > 0) {
+          const minSubsPct = Math.min(20, (250_000 / income) * 100);
+          if (base.subscriptions < minSubsPct) {
+            base.subscriptions = Math.round(minSubsPct * 10) / 10;
+          }
+          let minUtilAmt = 250_000;
+          if (income >= 50_000_000) {
+            minUtilAmt = 1_500_000;
+          } else if (income >= 30_000_000) {
+            minUtilAmt = 1_000_000;
+          } else if (income >= 15_000_000) {
+            minUtilAmt = 500_000;
+          }
+          const minUtilPct = Math.min(25, (minUtilAmt / income) * 100);
+          if (base.utilities < minUtilPct) {
+            base.utilities = Math.round(minUtilPct * 10) / 10;
+          }
+        }
+
+        // Normalize all other active categories so total strictly equals 100%
+        const fixedFloors = ['housing', 'charity', 'subscriptions', 'utilities'];
+        const lockedSum =
+          housingCap +
+          charityCap +
+          (activeIds.has('subscriptions') ? base.subscriptions : 0) +
+          (activeIds.has('utilities') ? base.utilities : 0);
+        const others = activeCats.filter((c) => !fixedFloors.includes(c.id));
         const otherSum = others.reduce((acc, c) => acc + base[c.id], 0);
-        const targetOtherSum = 100 - housingCap - 10;
-        let runningSum = housingCap + 10;
+        const targetOtherSum = Math.max(0, 100 - lockedSum);
+        let runningSum = lockedSum;
 
         others.forEach((c, idx) => {
           if (idx === others.length - 1) {
-            base[c.id] = Math.round((100 - runningSum) * 10) / 10;
+            base[c.id] = Math.max(0, Math.round((100 - runningSum) * 10) / 10);
           } else {
-            const scaled = (base[c.id] / otherSum) * targetOtherSum;
+            const scaled = otherSum > 0 ? (base[c.id] / otherSum) * targetOtherSum : 0;
             base[c.id] = Math.round(scaled * 10) / 10;
             runningSum += base[c.id];
           }
@@ -981,7 +1133,7 @@
         variableEl.innerHTML = '';
         wealthEl.innerHTML = '';
 
-        CATEGORIES.forEach((cat) => {
+        getActiveCategories().forEach((cat) => {
           const wrapper = document.createElement('div');
           wrapper.innerHTML = `
             <div class="flex items-center justify-between gap-2 mb-1">
@@ -1033,23 +1185,28 @@
       // 4. RENDER STEP 1 (BUDGET CHECK & HEALTH SCORE)
       // =====================================================
       function getActualGroupTotals() {
+        const activeIds = new Set(getActiveCategories().map((c) => c.id));
+        const val = (id) => (activeIds.has(id) ? state.actuals[id] : 0);
+
         const fixed =
-          state.actuals.housing +
-          state.actuals.house_maintenance +
-          state.actuals.childcare +
-          state.actuals.family_allowance +
-          state.actuals.charity +
-          state.actuals.utilities +
-          state.actuals.vehicle +
-          state.actuals.insurance +
-          state.actuals.subscriptions;
+          val('housing') +
+          val('house_maintenance') +
+          val('childcare') +
+          val('family_allowance') +
+          val('charity') +
+          val('utilities') +
+          val('vehicle') +
+          val('insurance') +
+          val('subscriptions');
         const variable =
-          state.actuals.meals +
-          state.actuals.dining_out +
-          state.actuals.shopping +
-          state.actuals.recreation +
-          state.actuals.unexpected;
-        const wealth = state.actuals.savings + state.actuals.pension;
+          val('meals') +
+          val('dining_out') +
+          val('transport_public') +
+          val('fuel_toll_parking') +
+          val('shopping') +
+          val('recreation') +
+          val('unexpected');
+        const wealth = val('savings') + val('pension');
         const totalAllocated = fixed + variable + wealth;
         const unallocated = state.netIncome - totalAllocated;
         return { fixed, variable, wealth, totalAllocated, unallocated };
@@ -1072,10 +1229,13 @@
       function renderStep1() {
         const income = state.netIncome;
         const rec = getRecommendedPcts(income);
+        const activeCats = getActiveCategories();
 
         // Update compact badge & tier
         document.getElementById('incomeCompactBadge').textContent = `${formatCompactPlain(income)} / month`;
-        document.getElementById('incomeTierBadge').textContent = `${rec.tier} · Housing Cap ${rec.housing}%`;
+        document.getElementById('incomeTierBadge').textContent = state.profile.hasHousing
+          ? `${rec.tier} · Housing Cap ${rec.housing}%`
+          : `${rec.tier} · No Rent/Mortgage`;
 
         // Highlight matching quick preset chip
         document.querySelectorAll('.preset-chip').forEach((chip) => {
@@ -1089,7 +1249,7 @@
 
         // Stacked horizontal bar
         const stackedBar = document.getElementById('stackedBar');
-        stackedBar.innerHTML = CATEGORIES.map((cat) => {
+        stackedBar.innerHTML = activeCats.map((cat) => {
           const pct = rec[cat.id];
           return `<div style="width:${pct}%; background:${cat.color}" title="${cat.label}: ${pct}%"></div>`;
         }).join('');
@@ -1099,7 +1259,7 @@
           (rec.housing + rec.house_maintenance + rec.childcare + rec.family_allowance + rec.charity + rec.utilities + rec.vehicle + rec.insurance + rec.subscriptions) * 10
         ) / 10;
         const variablePct = Math.round(
-          (rec.meals + rec.dining_out + rec.shopping + rec.recreation + rec.unexpected) * 10
+          (rec.meals + rec.dining_out + rec.transport_public + rec.fuel_toll_parking + rec.shopping + rec.recreation + rec.unexpected) * 10
         ) / 10;
         const wealthPct = Math.round((rec.savings + rec.pension) * 10) / 10;
 
@@ -1115,12 +1275,14 @@
 
         // Dynamic Explanation
         const whyEl = document.getElementById('whyExplanation');
-        whyEl.textContent = `At ${formatCompactIDR(income)}/month (${rec.tier}), your healthy Housing/Mortgage cap is ${rec.housing}% (${formatIDR((income * rec.housing) / 100)}/mo) based on your income bracket. Total Wealth & Future (Investment + Pension) is targeted at ${wealthPct}% (${formatIDR((income * wealthPct) / 100)}/mo).`;
+        whyEl.textContent = state.profile.hasHousing
+          ? `At ${formatCompactIDR(income)}/month (${rec.tier}), your healthy Housing/Mortgage cap is ${rec.housing}% (${formatIDR((income * rec.housing) / 100)}/mo). Vehicle installments are guided by the 4-year / 1× annual salary rule (up to 25% of monthly income). Total Wealth & Future (Investment + Pension) is set at a flexible, realistic ${wealthPct}% (${formatIDR((income * wealthPct) / 100)}/mo).`
+          : `At ${formatCompactIDR(income)}/month (${rec.tier}), with Rent/Mortgage and any other toggled-off pockets excluded, your budget is proportionally redistributed across ${activeCats.length} active pockets—putting Wealth & Future at ${wealthPct}% (${formatIDR((income * wealthPct) / 100)}/mo).`;
 
         // Actuals totals & per-category status badges
         const totals = getActualGroupTotals();
         if (state.compareActual) {
-          CATEGORIES.forEach((cat) => {
+          activeCats.forEach((cat) => {
             const actAmt = state.actuals[cat.id];
             const pctVal = income > 0 ? (actAmt / income) * 100 : 0;
             const recPct = rec[cat.id];
@@ -1139,6 +1301,14 @@
                 // Never write "Over" for Zakat/Tithe/Charity
                 statusEl.textContent = 'Giving';
                 statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300';
+              } else if (cat.id === 'family_allowance') {
+                // No hard cap on Family Allowance unless it drives a deficit
+                statusEl.textContent = 'Family';
+                statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300';
+              } else if (cat.group === 'variable') {
+                // Flexible pool: judge Variable Lifestyle as a group, not strictly per sub-item
+                statusEl.textContent = 'Flex';
+                statusEl.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300';
               } else if (cat.group === 'wealth') {
                 if (pctVal >= recPct) {
                   statusEl.textContent = 'Great';
@@ -1238,8 +1408,8 @@
           }
 
           // Detect Top Leaks (non-wealth categories exceeding recommended)
-          // Only include Zakat/Tithe/Charity if it is the #1 main contributor to the expense leak
-          const allOverages = CATEGORIES.filter((c) => c.group !== 'wealth')
+          // Only include Zakat/Tithe/Charity or Family Allowance if they are the #1 main contributor to a deficit
+          const allOverages = activeCats.filter((c) => c.group !== 'wealth')
             .map((c) => {
               const recAmt = Math.round((income * rec[c.id]) / 100);
               const actAmt = state.actuals[c.id];
@@ -1249,7 +1419,12 @@
             .sort((a, b) => b.excess - a.excess);
 
           const leaks = allOverages
-            .filter((item, index) => item.id !== 'charity' || (index === 0 && totals.unallocated < 0))
+            .filter((item, index) => {
+              if (item.id === 'charity' || item.id === 'family_allowance') {
+                return index === 0 && totals.unallocated < 0;
+              }
+              return true;
+            })
             .slice(0, 3);
 
           if (leaks.length > 0) {
@@ -1314,7 +1489,7 @@
           variable: 'Variable Lifestyle',
           wealth: 'Wealth & Future',
         };
-        listEl.innerHTML = CATEGORIES.map((cat) => {
+        listEl.innerHTML = activeCats.map((cat) => {
           const pct = rec[cat.id];
           const recAmt = Math.round((income * pct) / 100);
           let feedbackHtml = '';
@@ -1330,6 +1505,14 @@
               statusText = 'Giving';
               statusClass = 'bg-purple-500/20 text-purple-300 border-purple-400/30';
               gapText = `${((actAmt / income) * 100).toFixed(1)}% of income`;
+            } else if (cat.id === 'family_allowance') {
+              statusText = 'Family Support';
+              statusClass = 'bg-sky-500/20 text-sky-300 border-sky-400/30';
+              gapText = `${((actAmt / income) * 100).toFixed(1)}% of income (no hard cap)`;
+            } else if (cat.group === 'variable') {
+              statusText = 'Flexible Pool';
+              statusClass = 'bg-amber-500/15 text-amber-300 border-amber-400/30';
+              gapText = `Split freely within Variable total`;
             } else if (cat.group === 'wealth') {
               if (actAmt < recAmt * 0.65) {
                 statusText = 'Under Target';
@@ -1395,12 +1578,15 @@
 
       function updateDonutChart(rec) {
         const ctx = document.getElementById('budgetDonutChart').getContext('2d');
-        const data = CATEGORIES.map((c) => rec[c.id]);
-        const labels = CATEGORIES.map((c) => c.short);
-        const colors = CATEGORIES.map((c) => c.color);
+        const activeCats = getActiveCategories();
+        const data = activeCats.map((c) => rec[c.id]);
+        const labels = activeCats.map((c) => c.short);
+        const colors = activeCats.map((c) => c.color);
 
         if (budgetDonutChart) {
+          budgetDonutChart.data.labels = labels;
           budgetDonutChart.data.datasets[0].data = data;
+          budgetDonutChart.data.datasets[0].backgroundColor = colors;
           budgetDonutChart.update();
           return;
         }
@@ -1623,34 +1809,62 @@
       // =====================================================
       // 6. STEP NAVIGATION & EVENT LISTENERS
       // =====================================================
+      function updateIntakeSummary() {
+        const count = getActiveCategories().length;
+        const summaryEl = document.getElementById('intakeActiveSummary');
+        if (summaryEl) {
+          summaryEl.textContent = count === CATEGORIES.length
+            ? `All ${CATEGORIES.length} budget pockets active`
+            : `${count} of ${CATEGORIES.length} pockets active (disabled pockets redistributed)`;
+        }
+      }
+
       function switchStep(step) {
         state.currentStep = step;
+        const s0 = document.getElementById('step0Section');
         const s1 = document.getElementById('step1Section');
         const s2 = document.getElementById('step2Section');
+        const nav0 = document.getElementById('navStep0');
         const nav1 = document.getElementById('navStep1');
         const nav2 = document.getElementById('navStep2');
 
+        const activeCls = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow';
+        const idleCls = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white';
+
+        s0.classList.toggle('hidden', step !== 0);
+        s1.classList.toggle('hidden', step !== 1);
+        s2.classList.toggle('hidden', step !== 2);
+        nav0.className = step === 0 ? activeCls : idleCls;
+        nav1.className = step === 1 ? activeCls : idleCls;
+        nav2.className = step === 2 ? activeCls : idleCls;
+
+        [nav0, nav1, nav2].forEach((btn, idx) => {
+          const numBadge = btn.querySelector('.step-num');
+          if (!numBadge) return;
+          if (idx === step) {
+            numBadge.className = 'step-num w-5 h-5 rounded-full bg-zinc-950/20 text-zinc-950 flex items-center justify-center text-xs font-bold';
+          } else {
+            numBadge.className = 'step-num w-5 h-5 rounded-full bg-zinc-800 text-zinc-200 flex items-center justify-center text-xs font-bold';
+          }
+        });
+
         if (step === 1) {
-          s1.classList.remove('hidden');
-          s2.classList.add('hidden');
-          nav1.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow';
-          nav2.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white';
-        } else {
-          s1.classList.add('hidden');
-          s2.classList.remove('hidden');
-          nav2.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-emerald-500 text-zinc-950 shadow';
-          nav1.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-zinc-400 hover:text-white';
+          buildActualInputs();
+          renderStep1();
+        } else if (step === 2) {
           renderStep2();
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      document.getElementById('navStep0').addEventListener('click', () => switchStep(0));
       document.getElementById('navStep1').addEventListener('click', () => switchStep(1));
       document.getElementById('navStep2').addEventListener('click', () => switchStep(2));
+      document.getElementById('startCheckupBtn').addEventListener('click', () => switchStep(1));
       document.getElementById('goToStep2Btn').addEventListener('click', () => switchStep(2));
       document.getElementById('backToStep1Btn').addEventListener('click', () => switchStep(1));
 
-      // Net income input listener
+      // Net income input & quick preset chips
       document.getElementById('netIncomeInput').addEventListener('input', (e) => {
         const val = parseDigits(e.target.value);
         state.netIncome = val;
@@ -1659,12 +1873,37 @@
         renderStep2();
       });
 
-      // Quick preset chips
       document.querySelectorAll('.preset-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           const val = parseInt(chip.dataset.income, 10);
           state.netIncome = val;
           document.getElementById('netIncomeInput').value = formatInputDots(val);
+          renderStep1();
+          renderStep2();
+        });
+      });
+
+      // Intake profile toggles (Step 0)
+      document.querySelectorAll('.profile-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.profile;
+          state.profile[key] = !state.profile[key];
+          const isOn = state.profile[key];
+          const knob = btn.querySelector('span');
+          btn.setAttribute('aria-checked', String(isOn));
+          if (isOn) {
+            btn.classList.remove('bg-zinc-800');
+            btn.classList.add('bg-emerald-500');
+            knob.classList.remove('translate-x-0', 'bg-zinc-400');
+            knob.classList.add('translate-x-5', 'bg-zinc-950');
+          } else {
+            btn.classList.add('bg-zinc-800');
+            btn.classList.remove('bg-emerald-500');
+            knob.classList.add('translate-x-0', 'bg-zinc-400');
+            knob.classList.remove('translate-x-5', 'bg-zinc-950');
+          }
+          updateIntakeSummary();
+          buildActualInputs();
           renderStep1();
           renderStep2();
         });
@@ -1698,7 +1937,7 @@
       // Prefill recommended into actual inputs
       document.getElementById('prefillRecommendedBtn').addEventListener('click', () => {
         const rec = getRecommendedPcts(state.netIncome);
-        CATEGORIES.forEach((cat) => {
+        getActiveCategories().forEach((cat) => {
           const amt = Math.round((state.netIncome * rec[cat.id]) / 100);
           state.actuals[cat.id] = amt;
           const el = document.getElementById(`actual_${cat.id}`);
@@ -1855,6 +2094,7 @@
       });
 
       // Initialize app
+      updateIntakeSummary();
       buildActualInputs();
       renderStep1();
       renderStep2();
